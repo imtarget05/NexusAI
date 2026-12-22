@@ -13,10 +13,18 @@ jobs:
       - run: python -m pip install -r requirements.txt -r requirements-jobs.txt
       - run: python -m pip install pip-audit==2.10.1
       - name: Resolve Python dependency snapshot
-        run: python -m pip install --dry-run --report pip-resolve.json -r requirements.txt -r requirements-jobs.txt
+        run: |
+          awk '1' requirements.txt requirements-jobs.txt > ci-requirements.txt
+          python -m pip install --dry-run --ignore-installed --report pip-resolve.json -r ci-requirements.txt
       - name: Build resolved Python SBOM
-        run: python scripts/build_nexusai_python_sbom.py --report pip-resolve.json --output SBOM.resolved.cdx.json
+        run: python scripts/build_nexusai_python_sbom.py --report pip-resolve.json --requirements ci-requirements.txt --output SBOM.resolved.cdx.json
+      - name: Run isolated security and release regressions
+        run: python scripts/run_nexus_isolated_regressions.py
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/e2e_graph_http.py
+      - run: python -m py_compile nexusai_graph.py nexusai_jobs.py nexusai_gateway.py nexusai_mcp.py scripts/*.py
       - name: Record dependency security audit
+        if: always()
         run: |
           set +e
           pip-audit -r requirements.txt -r requirements-jobs.txt --format json --output pip-audit.json
@@ -53,8 +61,3 @@ jobs:
           name: nexusai-python-resolved-sbom
           path: SBOM.resolved.cdx.json
           if-no-files-found: error
-      - name: Run isolated security and release regressions
-        run: python scripts/run_nexus_isolated_regressions.py
-      - run: python -m unittest discover -s tests -v
-      - run: python scripts/e2e_graph_http.py
-      - run: python -m py_compile nexusai_graph.py nexusai_jobs.py nexusai_gateway.py nexusai_mcp.py scripts/*.py
