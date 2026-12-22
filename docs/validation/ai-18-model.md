@@ -1,0 +1,9 @@
+# AI-18 standalone support intent model
+
+Run python nexusai_intent.py to build models/support-intent-v2.json from fixtures/support_intents.tsv using Python 3.12. The model counts words for three classes with multinomial naive Bayes and additive smoothing. Training uses 24 bilingual synthetic examples. The 12 test examples are excluded from counts. The artifact includes the input digest and confusion counts. Rebuilding never changes the approved hash in code.
+
+The AI-15 service requires NEXUSAI_PREDICT_TOKENS as a JSON list of allowed tenant tokens. POST /v1/predict with bearer authorization and JSON {"alias":"support-intent","text":"What is the baggage allowance?"}. The response includes request_id, model_version, as_of (UTC inference time), status and label. The LangGraph predict mode additionally requires chat access. Topic labels never trigger refunds. Unknown vocabulary abstains. Missing or altered files return 503 on the direct endpoint. The graph reports failure. The private prediction audit stores owner hash and outcome metadata, no question text.
+
+Both versions scored 12/12 on the small fixed split. The first version nevertheless misclassified the separate Uvicorn baggage question as schedule. Version nb-v2 filters common function words and passed the unchanged HTTP test. The original artifact is retained for comparison. This is a development regression check after inspecting results. It cannot prove accuracy on independent user traffic.
+
+Local verification with python -m unittest discover -s tests passed 162 tests including byte-identical regeneration, scope revocation, denied alias and unavailable artifacts. python scripts/e2e_graph_http.py passed real loopback inference and 403 denial. Only nb-v2 is enabled. Approval is a source-controlled alias and digest, with no runtime promotion service.

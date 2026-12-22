@@ -1,0 +1,30 @@
+{
+  "dataset_version": "nexusai-synthetic-multidoc-v3",
+  "description": "Frozen bilingual retrieval set over five separately indexed synthetic passenger documents, with document-specific term/citation checks and three unrelated abstention cases.",
+  "cases": [
+    {"query": "What is the fare for TR-9001?", "expected_terms": ["4,500,000 VND"], "expected_document": "nexusai_synthetic_policy.txt"},
+    {"query": "Giá vé chuyến TR-9001 là bao nhiêu?", "expected_terms": ["4.500.000 đồng"], "expected_document": "nexusai_synthetic_policy.txt"},
+    {"query": "What route does TR-9001 travel?", "expected_terms": ["Ho Chi Minh City to Da Lat"], "expected_document": "nexusai_synthetic_policy.txt"},
+    {"query": "TR-9001 refund requests must be checked by whom?", "expected_terms": ["Finance"], "expected_document": "nexusai_synthetic_policy.txt"},
+    {"query": "What time does TR-9001 leave Ho Chi Minh City?", "expected_terms": ["08:30 Indochina Time"], "expected_document": "nexusai_synthetic_schedule.txt"},
+    {"query": "TR-9001 arrives in Da Lat at what time?", "expected_terms": ["12:15 Indochina Time"], "expected_document": "nexusai_synthetic_schedule.txt"},
+    {"query": "Thời gian di chuyển theo lịch của TR-9001 là bao lâu?", "expected_terms": ["3 giờ 45 phút"], "expected_document": "nexusai_synthetic_schedule_vi.txt"},
+    {"query": "When does boarding close for TR-9001?", "expected_terms": ["15 minutes before"], "expected_document": "nexusai_synthetic_schedule.txt"},
+    {"query": "How many checked bags are included for TR-9001?", "expected_terms": ["one bag weighing up to 20 kilograms"], "expected_document": "nexusai_synthetic_luggage.txt"},
+    {"query": "What is the carry-on weight limit?", "expected_terms": ["up to 7 kilograms"], "expected_document": "nexusai_synthetic_luggage.txt"},
+    {"query": "Hành lý ký gửi tối đa bao nhiêu kg?", "expected_terms": ["20 kg"], "expected_document": "nexusai_synthetic_luggage_vi.txt"},
+    {"query": "Can a passenger buy excess baggage at the standard fare?", "expected_terms": ["Excess baggage is not available"], "expected_document": "nexusai_synthetic_luggage.txt"},
+    {"query": "How much is a TR-9001 date change?", "expected_terms": ["100,000 VND change fee"], "expected_document": "nexusai_synthetic_changes.txt"},
+    {"query": "Until when can I change the travel date?", "expected_terms": ["24 hours before departure"], "expected_document": "nexusai_synthetic_changes.txt"},
+    {"query": "What refund percentage applies when cancelling at least 48 hours early?", "expected_terms": ["80 percent fare refund"], "expected_document": "nexusai_synthetic_changes.txt"},
+    {"query": "Are cancellations made less than 48 hours before departure refundable?", "expected_terms": ["not refundable"], "expected_document": "nexusai_synthetic_changes.txt"},
+    {"query": "Ai phải kiểm tra trạng thái đơn trước khi hoàn tiền?", "expected_terms": ["Finance"], "expected_document": "nexusai_synthetic_changes_vi.txt"},
+    {"query": "What are the daily passenger-support hours?", "expected_terms": ["06:00 to 22:00 Indochina Time"], "expected_document": "nexusai_synthetic_support.txt"},
+    {"query": "Bộ phận hỗ trợ hành khách có làm việc mỗi ngày không?", "expected_terms": ["mỗi ngày"], "expected_document": "nexusai_synthetic_support_vi.txt"},
+    {"query": "Is TR-9001 support available overnight?", "expected_terms": ["no overnight support"], "expected_document": "nexusai_synthetic_support.txt"},
+    {"query": "What booking reference should I give support to update contact details?", "expected_terms": ["booking reference"], "expected_document": "nexusai_synthetic_support.txt"},
+    {"query": "What is the fare for unrelated booking ZX-404?", "expect_empty": true},
+    {"query": "When does unrelated trip ZX-404 arrive?", "expect_empty": true},
+    {"query": "How much is cargo shipment AB-9999?", "expect_empty": true}
+  ]
+}

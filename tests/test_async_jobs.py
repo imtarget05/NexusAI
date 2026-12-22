@@ -1,0 +1,43 @@
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import nexusai_jobs as jobs
+
+
+class UploadDeadlineTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.cfg = {"jobs": tmp.name+"/jobs.db", "tenant_tokens":{"private-token":["kb"]}, "timeout":30}
+        with patch.object(jobs.time,"time",return_value=100):
+            self.job, _, _ = jobs.enqueue(self.cfg,jobs.digest("private-token"),"kb",
+                                           "key","private.txt",b"private-content")
+
+    def result(self):
+        with jobs.connect(self.cfg) as db:
+            return db.execute("""SELECT status,content,failure_code FROM uploads
+                              JOIN upload_deadlines USING(job_id)""").fetchone()
+
+    def test_expired_lease_does_not_extend_deadline(self):
+        with patch.object(jobs.time,"time",return_value=110):
+            self.assertEqual(jobs.claim(self.cfg)["expires"],130)
+        with patch.object(jobs.time,"time",return_value=131), self.assertLogs("nexusai.jobs") as logs, \
+                patch.object(jobs.gateway,"ingest_document") as upload:
+            self.assertTrue(jobs.work(self.cfg))
+            upload.assert_not_called()
+            self.assertFalse(jobs.work(self.cfg))
+        self.assertEqual(tuple(self.result()),("failed",None,"deadline_exceeded"))
+        self.assertIn(self.job,logs.output[0])
+        self.assertNotIn("private",logs.output[0])
+
+    def test_late_ready_cannot_override_timeout(self):
+        def fetch(*args):
+            clock.return_value=140
+            return {"status":"ready","chunk_count":1}
+        with patch.object(jobs.time,"time",return_value=101) as clock, \
+                patch.object(jobs.gateway,"ingest_document",return_value=(202,{"document_id":"upstream"})), \
+                patch.object(jobs.gateway,"get_ingested_document",side_effect=fetch), \
+                self.assertLogs("nexusai.jobs"):
+            jobs.work(self.cfg)
+        self.assertEqual(tuple(self.result()),("failed",None,"deadline_exceeded"))

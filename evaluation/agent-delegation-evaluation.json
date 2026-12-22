@@ -1,0 +1,53 @@
+{
+  "result": "PASS",
+  "case_count": 3,
+  "passed_cases": 3,
+  "scope": "three synthetic bilingual compound questions on one local fare document",
+  "cases": [
+    {
+      "passed": true,
+      "question": "What is the fare for TR-9001 and what is that price in Vietnamese?",
+      "single_agent_latency_ms": 763.05,
+      "delegated_latency_ms": 716.13,
+      "single_agent_citations": 1,
+      "delegated_citations": 1,
+      "fare_supported": true,
+      "supervisor_decision": "split_retrieval",
+      "retrieval_tasks": 2,
+      "unique_evidence": 1,
+      "retrieval_calls_including_replay": 2,
+      "durable_agent_steps": 4,
+      "replay_same_id": true
+    },
+    {
+      "passed": true,
+      "question": "What is the TR-9001 fare? What currency is the fare quoted in?",
+      "single_agent_latency_ms": 591.14,
+      "delegated_latency_ms": 817.96,
+      "single_agent_citations": 1,
+      "delegated_citations": 1,
+      "fare_supported": true,
+      "supervisor_decision": "split_retrieval",
+      "retrieval_tasks": 2,
+      "unique_evidence": 1,
+      "retrieval_calls_including_replay": 2,
+      "durable_agent_steps": 4,
+      "replay_same_id": true
+    },
+    {
+      "passed": true,
+      "question": "How much does TR-9001 cost and how is that fare written in Vietnamese?",
+      "single_agent_latency_ms": 892.62,
+      "delegated_latency_ms": 936.88,
+      "single_agent_citations": 1,
+      "delegated_citations": 1,
+      "fare_supported": true,
+      "supervisor_decision": "split_retrieval",
+      "retrieval_tasks": 2,
+      "unique_evidence": 1,
+      "retrieval_calls_including_replay": 2,
+      "durable_agent_steps": 4,
+      "replay_same_id": true
+    }
+  ]
+}

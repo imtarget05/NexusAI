@@ -1,0 +1,30 @@
+# AI-14 local durable ingestion
+
+Use a private Python environment with requirements.txt and requirements-jobs.txt. Set NEXUSAI_TENANT_DATASETS to a JSON object mapping operator bearer tokens to authorized dataset ID lists, and NEXUSAI_RAGFLOW_TOKEN to the upstream API credential. Use only dedicated upload operators. Keep the queue and gateway SQLite files on the same private persistent host for both processes. The default endpoints are local RAGFlow 9388 and clamd 13310. Start separately from the repo root.
+
+```sh
+python3 -m uvicorn nexusai_jobs:create_app --factory --host 127.0.0.1 --port 6792
+python3 nexusai_jobs.py
+```
+
+POST /v1/documents accepts multipart dataset_id and file with Authorization bearer and Idempotency-Key headers. Poll GET /v1/documents/{job_id} or paginate GET /v1/documents?limit=25 with the returned next_cursor. The persistent job ID is separate from the upstream document ID. The worker checks current dataset authorization before scanning through the existing gateway and submitting to RAGFlow. Only jobs with real chunks may become ready. Leases expire after 180 seconds by default. Completion updates require the current lease. Terminal jobs clear queued file bytes. This is not secure erasure. Restrict filesystem access and use a request size limit at the edge.
+
+## Local verification
+
+Run `python3 -m unittest discover -s tests` and `python3 scripts/e2e_async_jobs.py` with RAGFlow, clamd and the existing ignored local test credential. The latter creates and deletes a private synthetic dataset. The first run exposed a missing suffix variable in duplicate matching after extracting shared validation. After correction 147 tests passed and the live drill exited 0.
+
+FastAPI TestClient verified 202, same-key replay, 409 changed payload, 422 unsupported type, 403 foreign dataset, 404 foreign job, empty foreign listing and cursor pagination. A process exited with code 73 immediately after claiming a job with a two-second test lease. A fresh worker recovered two jobs, both reached ready with the same upstream document ID and null queued bytes. Another fresh API process read the persisted ready states.
+
+Scope is single-host SQLite and a synthetic text upload. The API used ASGI in-process transport. No reverse proxy, multi-host durability, credential rotation, simultaneous worker crash during external upload or production load was proven. Parsing that never finishes still needs a deadline and operational alerting.
+
+## Post-upload failure and timeout verification
+
+The extended scripts/e2e_async_jobs.py exits a second child with code 74 immediately after the real RAGFlow upload returns and before saving the upstream ID. The drill advances lease expiry by modifying timestamps only in temporary test databases. A new worker recovered both jobs and a separate upstream list query confirmed one document. This exercises process loss after acceptance, not a network fault during transmission.
+
+NEXUSAI_JOB_TIMEOUT_SECONDS defaults to 1800 seconds from enqueue. Old records acquire a deadline at first claim. Expiry is checked by active workers and again before persistence. It cannot cancel in-flight external work. A terminal failure stores a code, clears queued bytes and emits a warning containing only the opaque job ID and reason. No external notification service was tested.
+
+A fresh Python 3.12.13 environment with pip and both requirements files passed 149 unit tests, including an expired lease and late ready result. The live drill also passed. Uvicorn 0.41.0 resolves the original MCP dependency conflict. Starlette warned that its httpx TestClient integration is deprecated. CI dependency inputs now include requirements-jobs.txt. Hosted execution remains unverified.
+
+## Evidence boundary (2026-12-22)
+
+The prior 149-test and live-drill results are recorded above, but their raw run logs are not present in this repository. This continuation independently ran the two SQLite worker deadline tests with temporary FastAPI/Starlette import shims; see [`../evidence/nexusai-async-worker-logic-shim-20261222T1153Z.md`](../evidence/nexusai-async-worker-logic-shim-20261222T1153Z.md). This does not validate the ASGI routes or a real worker/RAGFlow restart. AI-14-T remains IN_PROGRESS.

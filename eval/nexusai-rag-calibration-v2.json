@@ -1,0 +1,254 @@
+{
+  "dataset_version": "nexusai-synthetic-calibration-v2",
+  "threshold": 0.15,
+  "description": "29 additional bilingual query paraphrases authored from the synthetic nine-document fixture; used to select the retrieval threshold, not as independent held-out evidence. Includes 11 unanswerable English/Vietnamese cases for answer-level abstention.",
+  "cases": [
+    {
+      "query": "What is the exact departure terminal city for TR-9001?",
+      "expected_terms": [
+        "Ho Chi Minh City to Da Lat"
+      ],
+      "expected_document": "nexusai_synthetic_policy.txt"
+    },
+    {
+      "query": "TR-9001 kết thúc hành trình ở tỉnh/thành nào?",
+      "expected_terms": [
+        "Đà Lạt"
+      ],
+      "expected_document": "nexusai_synthetic_policy.txt"
+    },
+    {
+      "query": "Quote the regular ticket price for the booking.",
+      "expected_terms": [
+        "4,500,000 VND"
+      ],
+      "expected_document": "nexusai_synthetic_policy.txt"
+    },
+    {
+      "query": "Vé phổ thông TR-9001 có giá theo đồng Việt là bao nhiêu?",
+      "expected_terms": [
+        "4.500.000 đồng"
+      ],
+      "expected_document": "nexusai_synthetic_policy.txt"
+    },
+    {
+      "query": "At what local clock time does the bus leave?",
+      "expected_terms": [
+        "08:30 Indochina Time"
+      ],
+      "expected_document": "nexusai_synthetic_schedule.txt"
+    },
+    {
+      "query": "TR-9001 chạy trong khoảng bao lâu trước khi tới nơi?",
+      "expected_terms": [
+        "12:15"
+      ],
+      "expected_document": "nexusai_synthetic_schedule_vi.txt"
+    },
+    {
+      "query": "How late may someone arrive at boarding before being denied?",
+      "expected_terms": [
+        "15 minutes before departure"
+      ],
+      "expected_document": "nexusai_synthetic_schedule.txt"
+    },
+    {
+      "query": "Cửa lên xe đóng trước giờ chạy bao nhiêu phút?",
+      "expected_terms": [
+        "15 phút trước"
+      ],
+      "expected_document": "nexusai_synthetic_schedule_vi.txt"
+    },
+    {
+      "query": "Does one standard checked bag have a weight cap?",
+      "expected_terms": [
+        "20 kilograms"
+      ],
+      "expected_document": "nexusai_synthetic_luggage.txt"
+    },
+    {
+      "query": "Một hành khách được ký gửi miễn phí bao nhiêu kiện?",
+      "expected_terms": [
+        "one bag"
+      ],
+      "expected_document": "nexusai_synthetic_luggage.txt"
+    },
+    {
+      "query": "Trọng lượng tối đa cho hành lý xách tay là bao nhiêu kg?",
+      "expected_terms": [
+        "7 kg"
+      ],
+      "expected_document": "nexusai_synthetic_luggage_vi.txt"
+    },
+    {
+      "query": "Có được ký gửi thêm kiện quá cước theo giá thông thường không?",
+      "expected_terms": [
+        "không hỗ trợ hành lý quá cước"
+      ],
+      "expected_document": "nexusai_synthetic_luggage_vi.txt"
+    },
+    {
+      "query": "For cancellation 72 hours early, what share is refunded?",
+      "expected_terms": [
+        "80 percent"
+      ],
+      "expected_document": "nexusai_synthetic_changes.txt"
+    },
+    {
+      "query": "Nếu hủy trong vòng 24 tiếng trước giờ đi thì tiền vé thế nào?",
+      "expected_terms": [
+        "không được hoàn tiền"
+      ],
+      "expected_document": "nexusai_synthetic_changes_vi.txt"
+    },
+    {
+      "query": "How much is charged to move the date?",
+      "expected_terms": [
+        "100,000 VND"
+      ],
+      "expected_document": "nexusai_synthetic_changes.txt"
+    },
+    {
+      "query": "Khách có thể đổi lịch muộn nhất trước giờ khởi hành bao lâu?",
+      "expected_terms": [
+        "24 giờ"
+      ],
+      "expected_document": "nexusai_synthetic_changes_vi.txt"
+    },
+    {
+      "query": "Who must review a refund request before it proceeds?",
+      "expected_terms": [
+        "Finance"
+      ],
+      "expected_document": "nexusai_synthetic_changes.txt"
+    },
+    {
+      "query": "Đổi tên hành khách được cho phép không?",
+      "expected_terms": [
+        "không hỗ trợ đổi tên"
+      ],
+      "expected_document": "nexusai_synthetic_changes_vi.txt"
+    },
+    {
+      "query": "During which local-time window does support answer?",
+      "expected_terms": [
+        "06:00 to 22:00"
+      ],
+      "expected_document": "nexusai_synthetic_support.txt"
+    },
+    {
+      "query": "Ngoài giờ làm việc, khách có thể liên hệ hỗ trợ qua điện thoại không?",
+      "expected_terms": [
+        "không hỗ trợ qua điện thoại"
+      ],
+      "expected_document": "nexusai_synthetic_support_vi.txt"
+    },
+    {
+      "query": "What booking detail is needed when updating a contact phone?",
+      "expected_terms": [
+        "booking reference"
+      ],
+      "expected_document": "nexusai_synthetic_support.txt"
+    },
+    {
+      "query": "Khung giờ hỗ trợ buổi sáng bắt đầu lúc mấy giờ?",
+      "expected_terms": [
+        "06:00"
+      ],
+      "expected_document": "nexusai_synthetic_support_vi.txt"
+    },
+    {
+      "query": "What is the arrival time on the published TR-9001 timetable?",
+      "expected_terms": [
+        "12:15 Indochina Time"
+      ],
+      "expected_document": "nexusai_synthetic_schedule.txt"
+    },
+    {
+      "query": "Xe TR-9001 rời bến lúc mấy giờ?",
+      "expected_terms": [
+        "08:30"
+      ],
+      "expected_document": "nexusai_synthetic_schedule_vi.txt"
+    },
+    {
+      "query": "Does the policy permit overnight customer service?",
+      "expected_terms": [
+        "no overnight support"
+      ],
+      "expected_document": "nexusai_synthetic_support.txt"
+    },
+    {
+      "query": "Could I get a refund if I cancel 36 hours before departure?",
+      "expected_terms": [
+        "no refund"
+      ],
+      "expected_document": "nexusai_synthetic_changes.txt"
+    },
+    {
+      "query": "How many kilograms may the complimentary carry-on weigh?",
+      "expected_terms": [
+        "7 kilograms"
+      ],
+      "expected_document": "nexusai_synthetic_luggage.txt"
+    },
+    {
+      "query": "Phí chuyển ngày vé là bao nhiêu tiền?",
+      "expected_terms": [
+        "100.000 đồng"
+      ],
+      "expected_document": "nexusai_synthetic_changes_vi.txt"
+    },
+    {
+      "query": "At what number of hours before departure does the refund window close?",
+      "expected_terms": [
+        "48 hours"
+      ],
+      "expected_document": "nexusai_synthetic_changes.txt"
+    },
+    {
+      "query": "What is the baggage allowance for unrelated route AB-771?",
+      "expect_empty": true
+    },
+    {
+      "query": "ZX-404 leaves Da Lat at what hour?",
+      "expect_empty": true
+    },
+    {
+      "query": "Does the TR-9001 passenger receive a hotel room?",
+      "expect_empty": true
+    },
+    {
+      "query": "Is an airport transfer to a hotel included with this ticket?",
+      "expect_empty": true
+    },
+    {
+      "query": "What is the driver’s full legal name?",
+      "expect_empty": true
+    },
+    {
+      "query": "Can passengers pay for TR-9001 by bank card at the station?",
+      "expect_empty": true
+    },
+    {
+      "query": "Are pets allowed inside the coach?",
+      "expect_empty": true
+    },
+    {
+      "query": "Xe có phục vụ bữa ăn miễn phí trên hành trình không?",
+      "expect_empty": true
+    },
+    {
+      "query": "Có wifi miễn phí trên xe TR-9001 không?",
+      "expect_empty": true
+    },
+    {
+      "query": "Khách thanh toán bằng thẻ ngân hàng tại bến được không?",
+      "expect_empty": true
+    },
+    {
+      "query": "Có dịch vụ xe nâng hỗ trợ hành khách dùng xe lăn không?",
+      "expect_empty": true
+    }
+  ]
+}

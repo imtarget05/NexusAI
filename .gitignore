@@ -1,0 +1,5 @@
+
+# Local RAGFlow Compose loopback port override
+.codex-local/
+__pycache__/
+scripts/__pycache__/

@@ -1,0 +1,86 @@
+{
+  "overall": {
+    "total": 53,
+    "errors": 0,
+    "supported": 36,
+    "retrieved_at_5": 28,
+    "answered_supported": 9,
+    "expected_source_cited": 8,
+    "literal_match_with_source": 4,
+    "unsupported": 17,
+    "correct_abstentions": 17,
+    "p95_ms": 2216.17,
+    "reported_tokens": 39294,
+    "rows_with_token_counts": 53
+  },
+  "unique_questions": 53,
+  "models": [
+    "qwen2.5:1.5b-instruct"
+  ],
+  "threshold": 0.15,
+  "run_sha256": "6aa794e9d374d366d4905d6a3466d3035c292a06d18f96fb680ddc217a6bedb2",
+  "fixture_sha256": {
+    "holdout": "aa8c9fd5a48a17d5c7129f1561338612d2385d495cedb7ac7d17f1fc9e55ac44",
+    "expansion": "6209949ed542160d07dfb441e5f85d7a9269c1adfdf89bcb3cca64faa0405970"
+  },
+  "language": {
+    "en": {
+      "total": 26,
+      "errors": 0,
+      "supported": 18,
+      "retrieved_at_5": 14,
+      "answered_supported": 9,
+      "expected_source_cited": 8,
+      "literal_match_with_source": 4,
+      "unsupported": 8,
+      "correct_abstentions": 8,
+      "p95_ms": 2469.65,
+      "reported_tokens": 21646,
+      "rows_with_token_counts": 26
+    },
+    "vi": {
+      "total": 27,
+      "errors": 0,
+      "supported": 18,
+      "retrieved_at_5": 14,
+      "answered_supported": 0,
+      "expected_source_cited": 0,
+      "literal_match_with_source": 0,
+      "unsupported": 9,
+      "correct_abstentions": 9,
+      "p95_ms": 2025.59,
+      "reported_tokens": 17648,
+      "rows_with_token_counts": 27
+    }
+  },
+  "suite": {
+    "expansion": {
+      "total": 26,
+      "errors": 0,
+      "supported": 18,
+      "retrieved_at_5": 10,
+      "answered_supported": 3,
+      "expected_source_cited": 2,
+      "literal_match_with_source": 0,
+      "unsupported": 8,
+      "correct_abstentions": 8,
+      "p95_ms": 2216.17,
+      "reported_tokens": 18725,
+      "rows_with_token_counts": 26
+    },
+    "holdout": {
+      "total": 27,
+      "errors": 0,
+      "supported": 18,
+      "retrieved_at_5": 18,
+      "answered_supported": 6,
+      "expected_source_cited": 6,
+      "literal_match_with_source": 4,
+      "unsupported": 9,
+      "correct_abstentions": 9,
+      "p95_ms": 2145.18,
+      "reported_tokens": 20569,
+      "rows_with_token_counts": 27
+    }
+  }
+}

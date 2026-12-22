@@ -1,0 +1,36 @@
+train	refund	How do I get a refund after cancellation?
+train	refund	Please cancel my ticket and return the fare
+train	refund	Can I get my money back?
+train	refund	What are the cancellation fees?
+train	refund	Tôi muốn hoàn tiền vé
+train	refund	Hủy chuyến có được nhận lại tiền không?
+train	refund	Quy định trả vé và hoàn phí
+train	refund	Thời hạn nhận tiền sau khi hủy vé
+train	baggage	How much luggage can I bring?
+train	baggage	What is the weight limit for checked bags?
+train	baggage	Can I carry a suitcase on board?
+train	baggage	Is there an extra baggage fee?
+train	baggage	Tôi được ký gửi bao nhiêu hành lý?
+train	baggage	Trọng lượng tối đa của vali xách tay
+train	baggage	Quy định mang túi lên xe
+train	baggage	Có thu phí hành lý quá cân không?
+train	schedule	What time does the bus leave?
+train	schedule	When is the arrival at the station?
+train	schedule	Departure schedule and journey duration
+train	schedule	How long is the trip?
+train	schedule	Xe khởi hành lúc mấy giờ?
+train	schedule	Lịch trình chuyến xe buổi sáng
+train	schedule	Bao lâu thì xe tới bến?
+train	schedule	Thời gian xuất phát và giờ đến nơi
+holdout	refund	When will my refund arrive?
+holdout	refund	Is the fare returned if I cancel?
+holdout	refund	Tôi cần hủy vé đã đặt
+holdout	refund	Khi nào tài khoản nhận được tiền hoàn?
+holdout	baggage	What is my baggage allowance?
+holdout	baggage	Where do I put checked luggage?
+holdout	baggage	Vali ký gửi bị quá cân
+holdout	baggage	Hành lý xách tay tối đa mấy kg?
+holdout	schedule	Is the departure time fixed?
+holdout	schedule	What is the journey duration to Da Lat?
+holdout	schedule	Cho tôi hỏi giờ khởi hành
+holdout	schedule	Chuyến này đến bến lúc nào?

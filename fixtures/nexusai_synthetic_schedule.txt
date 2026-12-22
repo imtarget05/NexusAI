@@ -1,0 +1,4 @@
+Synthetic TR-9001 schedule.
+The TR-9001 coach leaves Ho Chi Minh City at 08:30 Indochina Time and arrives in Da Lat at 12:15 Indochina Time.
+The scheduled travel duration is 3 hours and 45 minutes.
+Boarding closes 15 minutes before the scheduled departure.

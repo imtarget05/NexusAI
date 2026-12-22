@@ -1,0 +1,4 @@
+Hỗ trợ tiếp cận tổng hợp cho chuyến TR-9001.
+Hành khách phải yêu cầu hỗ trợ lên xe không bậc thang ít nhất 24 giờ trước giờ khởi hành.
+Dụng cụ hỗ trợ di chuyển được vận chuyển miễn phí nếu vừa khu vực lưu trữ được chỉ định trên xe.
+Nhân viên xác nhận điểm lên xe sau khi nhận mã đặt chỗ.

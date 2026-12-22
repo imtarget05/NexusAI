@@ -1,0 +1,4 @@
+Synthetic TR-9001 service disruption policy.
+If the operator cancels a TR-9001 service, passengers may choose a full fare refund or rebooking without a change fee.
+If departure is delayed by more than 60 minutes, passengers may choose to wait or cancel for a full fare refund.
+Finance must verify order status before any refund is paid.

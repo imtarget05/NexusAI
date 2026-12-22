@@ -1,0 +1,17 @@
+{
+  "ollama": {
+    "input_rate_per_1k_tokens": 0.0,
+    "output_rate_per_1k_tokens": 0.0,
+    "pricing_version": "ollama-v1",
+    "pricing_source": "local_deployment",
+    "currency": "USD",
+    "minimum_precision": 4
+  },
+  "openai": {
+    "input_rate_per_1k_tokens": 0.001,
+    "output_rate_per_1k_tokens": 0.002,
+    "pricing_version": "openai-v2024-01-01",
+    "pricing_source": "official_api",
+    "currency": "USD"
+  }
+}

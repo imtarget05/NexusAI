@@ -1,0 +1,21 @@
+services:
+  clamav:
+    image: nexusai-clamav:1.5.5-r1
+    build:
+      context: ..
+      dockerfile: infrastructure/clamav.Dockerfile
+    platform: linux/arm64
+    ports:
+      - "127.0.0.1:13310:3310"
+    volumes:
+      - clamav-signatures:/var/lib/clamav
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "clamdcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 10m
+
+volumes:
+  clamav-signatures:

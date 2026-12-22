@@ -1,0 +1,110 @@
+{
+  "dataset_version": "nexusai-synthetic-expansion-v1",
+  "description": "Supplemental frozen bilingual retrieval slice across accessibility, service disruption, luggage, passenger support and ticket changes. Synthetic only; separate from calibration-v3 and holdout-v2.",
+  "cases": [
+    {
+      "language": "en",
+      "query": "How early should I request step-free boarding help?",
+      "expected_terms": ["at least 24 hours before departure"],
+      "expected_document": "nexusai_synthetic_accessibility.txt"
+    },
+    {
+      "language": "en",
+      "query": "Are mobility devices charged extra on TR-9001?",
+      "expected_term_groups": [["no extra charge", "free of charge"]],
+      "expected_document": "nexusai_synthetic_accessibility.txt"
+    },
+    {
+      "language": "vi",
+      "query": "Cần yêu cầu hỗ trợ lên xe không bậc thang trước bao lâu?",
+      "expected_terms": ["ít nhất 24 giờ trước giờ khởi hành"],
+      "expected_document": "nexusai_synthetic_accessibility_vi.txt"
+    },
+    {
+      "language": "vi",
+      "query": "Dụng cụ hỗ trợ di chuyển có mất phí không?",
+      "expected_term_groups": [["được vận chuyển miễn phí", "miễn phí"]],
+      "expected_document": "nexusai_synthetic_accessibility_vi.txt"
+    },
+    {
+      "language": "en",
+      "query": "What choices are available if the operator cancels the trip?",
+      "expected_terms": ["full fare refund", "rebooking without a change fee"],
+      "expected_document": "nexusai_synthetic_disruption.txt"
+    },
+    {
+      "language": "en",
+      "query": "What can I do after a delay longer than one hour?",
+      "expected_terms": ["more than 60 minutes", "wait or cancel"],
+      "expected_document": "nexusai_synthetic_disruption.txt"
+    },
+    {
+      "language": "vi",
+      "query": "Nếu nhà xe hủy chuyến thì khách có lựa chọn nào?",
+      "expected_terms": ["hoàn toàn bộ giá vé", "đổi chuyến không mất phí đổi"],
+      "expected_document": "nexusai_synthetic_disruption_vi.txt"
+    },
+    {
+      "language": "vi",
+      "query": "Chuyến chậm hơn một tiếng thì hành khách được làm gì?",
+      "expected_terms": ["chậm hơn 60 phút", "chờ hoặc hủy"],
+      "expected_document": "nexusai_synthetic_disruption_vi.txt"
+    },
+    {
+      "language": "en",
+      "query": "How much luggage can one TR-9001 passenger check?",
+      "expected_terms": ["one bag weighing up to 20 kilograms"],
+      "expected_document": "nexusai_synthetic_luggage.txt"
+    },
+    {
+      "language": "en",
+      "query": "What is the carry-on bag weight limit?",
+      "expected_terms": ["one carry-on bag weighing up to 7 kilograms"],
+      "expected_document": "nexusai_synthetic_luggage.txt"
+    },
+    {
+      "language": "en",
+      "query": "At what hours can passengers contact support?",
+      "expected_terms": ["every day from 06:00 to 22:00 Indochina Time"],
+      "expected_document": "nexusai_synthetic_support.txt"
+    },
+    {
+      "language": "vi",
+      "query": "Dịch vụ hỗ trợ hành khách làm việc trong khung giờ nào?",
+      "expected_terms": ["06:00 đến 22:00 giờ Đông Dương"],
+      "expected_document": "nexusai_synthetic_support_vi.txt"
+    },
+    {
+      "language": "vi",
+      "query": "Ngoài khung giờ làm việc có hỗ trợ qua đêm không?",
+      "expected_terms": ["không có dịch vụ hỗ trợ qua đêm"],
+      "expected_document": "nexusai_synthetic_support_vi.txt"
+    },
+    {
+      "language": "vi",
+      "query": "Phí đổi ngày cho vé TR-9001 là bao nhiêu?",
+      "expected_terms": ["phí đổi là 100.000 đồng"],
+      "expected_document": "nexusai_synthetic_changes_vi.txt"
+    },
+    {
+      "language": "en",
+      "query": "Does the policy cover hotel room service?",
+      "expect_empty": true
+    },
+    {
+      "language": "en",
+      "query": "Can I pay for a bicycle rental at the station?",
+      "expect_empty": true
+    },
+    {
+      "language": "vi",
+      "query": "Chính sách có quy định dịch vụ phòng khách sạn không?",
+      "expect_empty": true
+    },
+    {
+      "language": "vi",
+      "query": "Tôi có thể thuê xe đạp ở nhà ga không?",
+      "expect_empty": true
+    }
+  ]
+}

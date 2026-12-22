@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171916">
+  <title>NexusAI · Grounded desk</title>
+  <link rel="stylesheet" href="/static/nexus-chat.css">
+  <script src="/static/nexus-chat.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="/" aria-label="NexusAI grounded desk home"><span class="mark">N</span><span>NEXUS<span class="wordmark-light">AI</span></span></a>
+      <div class="mast-meta"><span class="live-dot" aria-hidden="true"></span><span>GROUNDED KNOWLEDGE DESK</span><span class="edition">LOCAL GATEWAY</span></div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">ASK · VERIFY · TRACE</p>
+        <h1 id="page-title">Answers with<br><em>something behind them.</em></h1>
+        <p class="lede">Ask the configured knowledge base. NexusAI returns the answer and the source references it actually received.</p>
+      </section>
+
+      <section class="desk" aria-label="Grounded chat">
+        <div class="desk-head"><div><span class="section-index">01 / REQUEST</span><h2>Start a query</h2></div><span class="contract-tag">POST /v1/chat</span></div>
+        <form id="chat-form" autocomplete="off">
+          <label class="field-label" for="gateway-token">Gateway bearer token <span>sent only to this origin</span></label>
+          <input id="gateway-token" name="token" type="password" spellcheck="false" autocomplete="off" required aria-describedby="token-help">
+          <p id="token-help" class="field-note">Held in this page's memory for the request. It is not saved in browser storage.</p>
+          <label class="field-label question-label" for="kb-ids">Knowledge base IDs <span>optional subset</span></label>
+          <input id="kb-ids" name="kb_ids" type="text" spellcheck="false" autocomplete="off" aria-describedby="kb-help" placeholder="policy-demo, booking-demo">
+          <p id="kb-help" class="field-note">Comma-separated IDs. The gateway rejects any ID outside this token's configured scope. Leave blank to use the full authorized scope.</p>
+          <label class="field-label question-label" for="question">Your question</label>
+          <textarea id="question" name="question" rows="3" maxlength="2000" required placeholder="Ask about a policy, service, or booking detail…"></textarea>
+          <div class="form-foot"><span class="field-note">Up to 2,000 characters · tenant scope comes from the gateway token</span><button id="ask-button" type="submit"><span>Ask NexusAI</span><span aria-hidden="true">↗</span></button></div>
+        </form>
+      </section>
+
+      <section id="response-panel" class="response-panel" aria-live="polite" hidden>
+        <div class="desk-head"><div><span class="section-index">02 / RESPONSE</span><h2 id="response-heading">Gateway response</h2></div><span id="response-state" class="state-tag">WAITING</span></div>
+        <p id="response-message" class="response-message"></p>
+        <p id="response-trace" class="response-trace" hidden></p>
+        <div id="citations-wrap" class="citations-wrap" hidden>
+          <h3>Returned citations</h3>
+          <ol id="citations-list" class="citations-list"></ol>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>NEXUSAI / LOCAL INTERFACE</span><span>Only a real HTTP 200 is shown as a completed response.</span></footer>
+  </div>
+</body>
+</html>

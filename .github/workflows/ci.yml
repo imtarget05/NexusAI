@@ -1,0 +1,60 @@
+name: NexusAI CI
+on:
+  push:
+  pull_request:
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt -r requirements-jobs.txt
+      - run: python -m pip install pip-audit==2.10.1
+      - name: Resolve Python dependency snapshot
+        run: python -m pip install --dry-run --report pip-resolve.json -r requirements.txt -r requirements-jobs.txt
+      - name: Build resolved Python SBOM
+        run: python scripts/build_nexusai_python_sbom.py --report pip-resolve.json --output SBOM.resolved.cdx.json
+      - name: Record dependency security audit
+        run: |
+          set +e
+          pip-audit -r requirements.txt -r requirements-jobs.txt --format json --output pip-audit.json
+          audit_status=$?
+          set -e
+          python - "$audit_status" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          report_path = Path("pip-audit.json")
+          try:
+              json.loads(report_path.read_text(encoding="utf-8"))
+          except (OSError, json.JSONDecodeError):
+              report_path.write_text(json.dumps({
+                  "audit_status": int(sys.argv[1]),
+                  "report_status": "unavailable_or_invalid",
+                  "vulnerabilities": None,
+              }, indent=2) + "\n", encoding="utf-8")
+          PY
+          echo "pip-audit exit status: ${audit_status}" >> "$GITHUB_STEP_SUMMARY"
+          exit "$audit_status"
+      - name: Upload pip-audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexusai-pip-audit
+          path: pip-audit.json
+          if-no-files-found: error
+      - name: Upload resolved Python SBOM
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexusai-python-resolved-sbom
+          path: SBOM.resolved.cdx.json
+          if-no-files-found: error
+      - name: Run isolated security and release regressions
+        run: python scripts/run_nexus_isolated_regressions.py
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/e2e_graph_http.py
+      - run: python -m py_compile nexusai_graph.py nexusai_jobs.py nexusai_gateway.py nexusai_mcp.py scripts/*.py
