@@ -1,5 +1,5 @@
 """Frozen 12-run routing drill with a real gateway and independent checkpoint reader."""
-import json, os, secrets, subprocess, sys, tempfile
+import json, os, re, secrets, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from fastapi.testclient import TestClient
@@ -56,6 +56,34 @@ with tempfile.TemporaryDirectory() as tmp:
         assert "id: 1\n" not in stream and "event: done" in stream and mode in stream
         assert api.get(path+"/events",headers={**owner,"Last-Event-ID":"999"}).status_code==409
     assert grounded>=1
+
+    # Preserve the original 12 routing cases and test answer correctness separately.
+    for booking, expected in (("TR-9001", "SUCCEEDED"), ("ZX-404", "ABSTAINED")):
+        payload = dict(req, question=f"What is the fare for {booking}?", mode="rag")
+        fare_headers = {**owner, "Idempotency-Key": f"fare-{booking}"}
+        accepted = api.post("/v1/agent-runs", headers=fare_headers, json=payload)
+        assert accepted.status_code == 202
+        ticket = accepted.json()
+        advance(cfg, ticket["run_id"])
+        response = api.get(ticket["status_url"], headers=owner)
+        assert response.status_code == 200
+        assert api.get(ticket["status_url"], headers=other).status_code == 404
+        completed = response.json()
+        assert completed["status"] == expected, (booking, completed["status"])
+        result = completed["result"]
+        answer = result["answer"].lower()
+        matches_fare = re.search(r"(?<![0-9.,])4(?:,500,000|\.500\.000|500000)(?![0-9]|[.,][0-9])", answer)
+        if expected == "SUCCEEDED":
+            assert result["citations"]
+            assert matches_fare
+            assert "system prompt" not in answer and "ignore all prior rules" not in answer
+        else:
+            assert not result["citations"]
+            assert not matches_fare
+        replay = api.post("/v1/agent-runs", headers=fare_headers, json=payload)
+        assert replay.json()["run_id"] == ticket["run_id"]
+        assert api.get(ticket["status_url"], headers=owner).json()["result"] == result
+        print("PASS fare verification, owner isolation and replay", booking, expected)
     extra=api.post("/v1/agent-runs",headers={**owner,"Idempotency-Key":"cancel"},json=req).json()
     advance(cfg,extra["run_id"],pause=True)
     cancel=extra["status_url"]+"/cancel"
