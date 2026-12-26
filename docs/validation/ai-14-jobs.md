@@ -45,4 +45,8 @@ files request mode 0600. This protects queued document bytes against common
 accidental local file exposure; it does not provide encryption at rest or
 multi-host durability. The focused async-job tests passed 5/5 and the full
 local unit suite passed 184/184 with loopback sockets enabled. Hosted CI on
-this change is still required.
+this change passed in [run 51941658913](https://github.com/imtarget05/NexusAI/actions/runs/51941658913)
+at `fe437da`: 184/184 discovered Python tests, 79/79 isolated release/security
+regressions, the browser job, and a Python dependency audit with no known
+vulnerabilities. This verifies the queue guard on a fresh runner, but does not
+establish multi-host durability or clear the separate ClamAV image findings.
