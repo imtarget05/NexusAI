@@ -28,3 +28,9 @@ A fresh Python 3.12.13 environment with pip and both requirements files passed 1
 ## Evidence boundary (2026-12-22)
 
 The prior 149-test and live-drill results are recorded above, but their raw run logs are not present in this repository. This continuation independently ran the two SQLite worker deadline tests with temporary FastAPI/Starlette import shims; see [`../evidence/nexusai-async-worker-logic-shim-20261222T1153Z.md`](../evidence/nexusai-async-worker-logic-shim-20261222T1153Z.md). This does not validate the ASGI routes or a real worker/RAGFlow restart. AI-14-T remains IN_PROGRESS.
+
+## Independent-process SQLite lease test, 26 Dec 2026
+
+`python3 -m unittest tests.test_async_jobs tests.test_async_jobs_process tests.test_nexus_auth_isolation -q` passed 14 tests. The new `test_async_jobs_process.py` uses two fresh spawned processes against one temporary SQLite queue. With one synthetic job, exactly one process obtained a lease. After the test advanced that lease's availability, a third fresh process recovered the same job with a new lease. An update guarded by the stale lease affected zero rows, leaving the recovered lease and `running` state intact. `python3 -m compileall -q nexusai_jobs.py tests/test_async_jobs_process.py` passed.
+
+This is a same-host process race and lease-fencing check with no RAGFlow or ClamAV call. It does not prove durability across hosts, shared-filesystem semantics, upstream upload idempotency after a network fault, or production availability. AI-14 remains partial. Hosted CI on this change is pending.
