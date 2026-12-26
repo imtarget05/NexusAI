@@ -39,6 +39,8 @@ Hosted [NexusAI CI run 51916448836](https://github.com/imtarget05/NexusAI/action
 
 ## Local queue file permissions, 26 Dec 2026
 
+The upload worker now passes `NEXUSAI_CLAMD_HOST` into the gateway scanner configuration, matching the chat gateway setting. A focused configuration test and the full 185-test Python suite passed locally on 2026-12-26. This permits an explicitly configured private scanner endpoint; it does not turn the SQLite queue into a multi-host store or prove scanner availability over a private network.
+
 The job store now rejects an existing SQLite file with any group/other mode
 bits and rejects a configured symlink before touching the path. Newly created
 files request mode 0600. This protects queued document bytes against common

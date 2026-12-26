@@ -7,6 +7,17 @@ import nexusai_jobs as jobs
 
 
 class UploadDeadlineTests(unittest.TestCase):
+    def test_worker_scanner_host_follows_explicit_configuration(self):
+        with patch.dict('os.environ', {
+            'NEXUSAI_TENANT_DATASETS': '{"private-token":["kb"]}',
+            'NEXUSAI_RAGFLOW_TOKEN': 'synthetic-ragflow-token',
+            'NEXUSAI_CLAMD_HOST': 'scanner.internal',
+            'NEXUSAI_CLAMD_PORT': '3310',
+        }, clear=True):
+            cfg = jobs.settings()
+        self.assertEqual(cfg['clamd_host'], 'scanner.internal')
+        self.assertEqual(cfg['clamd_port'], 3310)
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

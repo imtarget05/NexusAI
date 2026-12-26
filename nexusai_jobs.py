@@ -34,6 +34,7 @@ def settings():
                 evaluation_db_path=os.getenv("NEXUSAI_EVALUATION_DB", ".codex-local/nexusai-evaluations.sqlite3"),
                 ragflow_url=os.getenv("NEXUSAI_RAGFLOW_URL", "http://127.0.0.1:9388"),
                 ragflow_token=os.environ["NEXUSAI_RAGFLOW_TOKEN"], malware_scan_required=True,
+                clamd_host=os.getenv("NEXUSAI_CLAMD_HOST", "127.0.0.1"),
                 clamd_port=int(os.getenv("NEXUSAI_CLAMD_PORT", "13310")))
 
 
