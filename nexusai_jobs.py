@@ -4,6 +4,7 @@ import logging
 import json
 import os
 import sqlite3
+import stat
 import time
 import uuid
 from contextlib import contextmanager
@@ -40,7 +41,11 @@ def settings():
 def connect(cfg):
     path = Path(cfg["jobs"])
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if path.is_symlink():
+        raise PermissionError('job_queue_file_permissions')
     path.touch(mode=0o600, exist_ok=True)
+    if stat.S_IMODE(path.stat().st_mode) & 0o077:
+        raise PermissionError('job_queue_file_permissions')
     db = sqlite3.connect(path, timeout=10)
     db.row_factory = sqlite3.Row
     try:

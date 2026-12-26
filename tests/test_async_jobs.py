@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import nexusai_jobs as jobs
@@ -41,3 +42,19 @@ class UploadDeadlineTests(unittest.TestCase):
                 self.assertLogs("nexusai.jobs"):
             jobs.work(self.cfg)
         self.assertEqual(tuple(self.result()),("failed",None,"deadline_exceeded"))
+
+    def test_queue_rejects_preexisting_world_readable_file(self):
+        path = Path(self.cfg['jobs'])
+        path.chmod(0o644)
+        with self.assertRaisesRegex(PermissionError, 'job_queue_file_permissions'):
+            with jobs.connect(self.cfg):
+                pass
+
+    def test_queue_rejects_symlink(self):
+        source = Path(self.cfg['jobs'])
+        link = source.with_name('linked-jobs.db')
+        link.symlink_to(source)
+        cfg = {**self.cfg, 'jobs': str(link)}
+        with self.assertRaisesRegex(PermissionError, 'job_queue_file_permissions'):
+            with jobs.connect(cfg):
+                pass

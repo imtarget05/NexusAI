@@ -36,3 +36,13 @@ The prior 149-test and live-drill results are recorded above, but their raw run 
 This is a same-host process race and lease-fencing check with no RAGFlow or ClamAV call. It does not prove durability across hosts, shared-filesystem semantics, upstream upload idempotency after a network fault, or production availability. AI-14 remains partial. Hosted CI on this change is pending.
 
 Hosted [NexusAI CI run 51916448836](https://github.com/imtarget05/NexusAI/actions/runs/51916448836) for commit `697848f` completed successfully, including the new independent-process lease test in the discovered Python suite. This confirms the test on a fresh GitHub runner; it does not change the same-host scope of the evidence.
+
+## Local queue file permissions, 26 Dec 2026
+
+The job store now rejects an existing SQLite file with any group/other mode
+bits and rejects a configured symlink before touching the path. Newly created
+files request mode 0600. This protects queued document bytes against common
+accidental local file exposure; it does not provide encryption at rest or
+multi-host durability. The focused async-job tests passed 5/5 and the full
+local unit suite passed 184/184 with loopback sockets enabled. Hosted CI on
+this change is still required.
