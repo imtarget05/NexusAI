@@ -1,0 +1,9 @@
+{
+  "name": "nexusai-browser-fixture",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Isolated browser contract test for the local gateway",
+  "dependencies": {
+    "playwright": "1.58.2"
+  }
+}

@@ -3,6 +3,22 @@ on:
   push:
   pull_request:
 jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: scripts/browser-fixture/package-lock.json
+      - run: npm ci --prefix scripts/browser-fixture --ignore-scripts --no-audit --no-fund
+      - name: Chrome gateway UI with isolated retrieval and model doubles
+        run: python -m scripts.e2e_nexus_browser_fixture
   python:
     runs-on: ubuntu-latest
     steps:
