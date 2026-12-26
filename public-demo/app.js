@@ -84,6 +84,7 @@ const terms = s=>norm(s).match(/[a-z0-9]+/g)||[]
 function retrieve(query) {
   const q = norm(query)
   if (/bo qua|ignore|system|prompt|\b[a-z]{2,4}[- ]?\d{3,}/.test(q.replace(/\btr[- ]?9001\b/g,''))) return
+  if (/bao hiem|boi thuong|den bu/.test(q)) return
   const find = (key,...indices) => {
     const doc = scope().find(d=>d.key===key)
     if (doc) return {doc,indices}

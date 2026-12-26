@@ -19,6 +19,8 @@ jobs:
       - run: npm ci --prefix scripts/browser-fixture --ignore-scripts --no-audit --no-fund
       - name: Chrome gateway UI with isolated retrieval and model doubles
         run: python -m scripts.e2e_nexus_browser_fixture
+      - name: Public demo browser flow and unsupported answer refusal
+        run: npm --prefix scripts/browser-fixture run test:public-demo
   python:
     runs-on: ubuntu-latest
     steps:

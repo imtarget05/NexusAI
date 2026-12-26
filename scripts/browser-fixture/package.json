@@ -3,6 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "description": "Isolated browser contract test for the local gateway",
+  "scripts": {
+    "test:public-demo": "node public_smoke.cjs"
+  },
   "dependencies": {
     "playwright": "1.58.2"
   }
