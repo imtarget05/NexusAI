@@ -13,7 +13,6 @@ from pathlib import Path
 
 
 RAGFLOW_COMMIT = "43ee1ef65c11b15f6979c7a487fed7cc47a3da98"
-PROJECT_COMMIT = "c4e25346790e737bb4222411d98fc3b2722d61e0"
 EMPTY_BLOB = "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
 
 
@@ -35,6 +34,7 @@ def tracked_blobs(root: Path, commit: str) -> tuple[dict[str, str], dict[str, li
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ragflow-checkout", type=Path, required=True)
+    parser.add_argument("--project-commit", default="HEAD")
     args = parser.parse_args()
     ragflow = args.ragflow_checkout.resolve()
     commit = subprocess.check_output(["git", "-C", str(ragflow), "rev-parse", "HEAD"], text=True).strip()
@@ -42,7 +42,10 @@ def main() -> None:
         parser.error(f"RAGFlow checkout must be {RAGFLOW_COMMIT}; found {commit}")
 
     project = Path(__file__).resolve().parents[1]
-    ours, _ = tracked_blobs(project, PROJECT_COMMIT)
+    project_commit = subprocess.check_output(
+        ["git", "-C", str(project), "rev-parse", "--verify", f"{args.project_commit}^{{commit}}"],
+        text=True).strip()
+    ours, _ = tracked_blobs(project, project_commit)
     upstream, upstream_by_blob = tracked_blobs(ragflow, RAGFLOW_COMMIT)
     common_paths = sorted(set(ours) & set(upstream))
     exact = []
@@ -57,7 +60,7 @@ def main() -> None:
         "ragflow_repository": "https://github.com/infiniflow/ragflow",
         "ragflow_tag": "v1.1.0",
         "ragflow_commit": RAGFLOW_COMMIT,
-        "project_commit": PROJECT_COMMIT,
+        "project_commit": project_commit,
         "counts": {
             "project_paths": len(ours),
             "ragflow_paths": len(upstream),

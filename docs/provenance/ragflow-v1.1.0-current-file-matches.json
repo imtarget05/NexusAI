@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "empty_blob_matches": 0,
+    "exact_blob_matches": 0,
+    "project_paths": 176,
+    "ragflow_paths": 6937,
+    "same_path": 4,
+    "same_path_identical": 0
+  },
+  "empty_blob_matches": [],
+  "exact_blob_matches": [],
+  "project_commit": "c397cae6d15786422404612d176281186dfa0288",
+  "ragflow_commit": "43ee1ef65c11b15f6979c7a487fed7cc47a3da98",
+  "ragflow_repository": "https://github.com/infiniflow/ragflow",
+  "ragflow_tag": "v1.1.0",
+  "same_path_differences": [
+    ".gitignore",
+    "AGENTS.md",
+    "README.md",
+    "web/index.html"
+  ]
+}
