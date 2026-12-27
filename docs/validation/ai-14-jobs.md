@@ -57,6 +57,23 @@ scanner. It does not prove multi-host queue durability, scanner redundancy,
 malware detection beyond the test signature or a full RAGFlow upload from
 this probe. AI-14 remains partial.
 
+## Leased queue restore, 27 Dec 2026
+
+`python3 scripts/e2e_async_queue_restore.py` now exercises a synthetic
+upload queue with a running one-second lease. It takes a SQLite online backup,
+sets the restored file to mode 0600 as required by `nexusai_jobs.connect`,
+checks integrity and exact logical fingerprint, and verifies owner visibility
+and cross-tenant 404 through a fresh FastAPI app. After lease expiry, a fresh
+Python process reclaims the same job with a new lease; a stale-lease update
+affects zero rows, the queued bytes remain available, and the original queue
+is unchanged. The first attempt revealed that the restored file's default
+mode was rejected; setting 0600 made the rehearsal pass. The local focused
+async tests passed **8/8**. No RAGFlow, model or network service was called.
+
+This verifies recovery of the SQLite job file on one host. It does not prove
+recovery of the separate gateway ledger, RAGFlow document/index state,
+multi-host queue semantics, host/volume loss, service failover or RTO/RPO.
+
 The job store now rejects an existing SQLite file with any group/other mode
 bits and rejects a configured symlink before touching the path. Newly created
 files request mode 0600. This protects queued document bytes against common

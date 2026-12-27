@@ -32,3 +32,14 @@ Ten sequential runs of `python3.12 scripts/e2e_nexus_restore_fixture.py` each cr
 ## Limits and remaining evidence
 
 The latest source is populated only with synthetic records in a temporary SQLite file. This strengthens the local ledger path test but does not verify a populated live ledger, RAGFlow files or indexes, ClamAV state, or complete-stack recovery. No approved RTO/RPO target was evaluated; multi-host durability and disaster recovery remain unverified. G03/G11 therefore remain open.
+
+## Async upload queue restore, 27 Dec 2026
+
+The separate [`scripts/e2e_async_queue_restore.py`](../scripts/e2e_async_queue_restore.py)
+rehearsal passed against a synthetic queued upload with an active lease. It
+restored queued bytes and lease state, enforced 0600 file permissions,
+returned 404 to another tenant, and allowed a new process to reclaim after
+lease expiry while rejecting the old lease. Snapshot time was 0.7 ms in the
+local run; this is a small fixture measurement, not application recovery
+time. The gateway ledger and RAGFlow state were not part of the same snapshot.
+G03/G11 remain partial.
