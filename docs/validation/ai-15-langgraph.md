@@ -43,3 +43,13 @@ after the OS releases the lock. The test used a synthetic data-mode run, not
 RAGFlow retrieval, an external model call or a payment tool. Network file
 systems, separate hosts, distributed lease fencing, proxy SSE behavior and
 real corpus quality remain unverified. AI-15 remains partial.
+
+An additional forced-crash drill now exits a spawned worker with code 73
+immediately after LangGraph's synchronous checkpoint write and before the API
+result commit. The parent observes `RUNNING`, no terminal event and a stored
+checkpoint result. A new spawned process then acquires the OS lock, resumes
+from that checkpoint and persists `SUCCEEDED` with exactly one `done` event.
+`python -m unittest tests.test_graph_worker_lock -v` passed both the contention
+and checkpoint-crash cases on the pinned Python 3.12 dependency set. This
+verifies one synthetic data route on a shared local filesystem; it does not
+prove that external model/tool calls are exactly once after a crash.
