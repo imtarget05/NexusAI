@@ -8,10 +8,14 @@ connector is started.
 from __future__ import annotations
 
 import os
+import socket
+import threading
+import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from fastapi.testclient import TestClient
+import httpx
+import uvicorn
 
 import nexusai_jobs as jobs
 
@@ -36,35 +40,52 @@ def main() -> None:
         }
         headers = {"Authorization": "Bearer synthetic-token", "Idempotency-Key": "clean-1"}
 
-        def upload(client: TestClient, content: bytes, key: str):
+        def upload(client: httpx.Client, content: bytes, key: str):
             return client.post("/v1/documents", headers={**headers, "Idempotency-Key": key},
                                data={"dataset_id": "synthetic-kb"},
                                files={"file": ("synthetic.txt", content, "text/plain")})
 
-        with TestClient(jobs.create_app(config)) as client:
-            clean = upload(client, b"Synthetic policy: checked by local ClamAV.", "clean-1")
-            assert clean.status_code == 202, (clean.status_code, clean.text)
-            assert clean.json()["status"] == "queued"
-            with jobs.connect(config) as db:
-                rows = db.execute("SELECT status,content FROM uploads").fetchall()
-            assert len(rows) == 1 and tuple(rows[0]) == (
-                "queued", b"Synthetic policy: checked by local ClamAV.")
+        listener = socket.socket()
+        listener.bind(("127.0.0.1", 0))
+        listener.listen()
+        server = uvicorn.Server(uvicorn.Config(jobs.create_app(config),
+            host="127.0.0.1", port=listener.getsockname()[1], log_level="error"))
+        thread = threading.Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
+        thread.start()
+        try:
+            deadline = time.monotonic() + 10
+            while not server.started and thread.is_alive() and time.monotonic() < deadline:
+                time.sleep(0.05)
+            assert server.started, "loopback upload API did not start"
+            with httpx.Client(base_url=f"http://127.0.0.1:{listener.getsockname()[1]}",
+                              timeout=35) as client:
+                clean = upload(client, b"Synthetic policy: checked by local ClamAV.", "clean-1")
+                assert clean.status_code == 202, (clean.status_code, clean.text)
+                assert clean.json()["status"] == "queued"
+                with jobs.connect(config) as db:
+                    rows = db.execute("SELECT status,content FROM uploads").fetchall()
+                assert len(rows) == 1 and tuple(rows[0]) == (
+                    "queued", b"Synthetic policy: checked by local ClamAV.")
 
-            infected = upload(client, EICAR, "infected-1")
-            assert infected.status_code == 422, (infected.status_code, infected.text)
-            assert infected.json()["detail"] == "malware_detected"
-            with jobs.connect(config) as db:
-                assert db.execute("SELECT count(*) FROM uploads").fetchone()[0] == 1
+                infected = upload(client, EICAR, "infected-1")
+                assert infected.status_code == 422, (infected.status_code, infected.text)
+                assert infected.json()["detail"] == "malware_detected"
+                with jobs.connect(config) as db:
+                    assert db.execute("SELECT count(*) FROM uploads").fetchone()[0] == 1
 
-        config["clamd_port"] = 1  # closed loopback port: scanner outage must fail closed
-        with TestClient(jobs.create_app(config)) as client:
-            unavailable = upload(client, b"Synthetic outage probe.", "outage-1")
-            assert unavailable.status_code == 503, (unavailable.status_code, unavailable.text)
-            assert unavailable.json()["detail"] == "malware_scanner_unavailable"
+                config["clamd_port"] = 1  # closed loopback port: scanner outage fails closed
+                unavailable = upload(client, b"Synthetic outage probe.", "outage-1")
+                assert unavailable.status_code == 503, (unavailable.status_code, unavailable.text)
+                assert unavailable.json()["detail"] == "malware_scanner_unavailable"
+        finally:
+            server.should_exit = True
+            thread.join(timeout=10)
+            listener.close()
+            assert not thread.is_alive(), "loopback upload API did not stop"
         with jobs.connect(config) as db:
             assert db.execute("SELECT count(*) FROM uploads").fetchone()[0] == 1
 
-    print("PASS live clamd via upload API: clean queued, EICAR and outage denied before persistence")
+    print("PASS loopback HTTP upload and live clamd: clean queued, EICAR/outage denied before persistence")
 
 
 if __name__ == "__main__":

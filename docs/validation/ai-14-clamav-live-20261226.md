@@ -22,3 +22,14 @@ This proves the ASGI upload path scans before queue persistence for these
 fixtures. It did not start the RAGFlow worker or send a real network HTTP
 request, and it does not establish scanner availability across hosts or
 production malware protection. AI-14 remains partial on those conditions.
+
+## Loopback HTTP follow-up, 27 Dec 2026
+
+The same probe now starts the FastAPI upload app with Uvicorn on a disposable
+loopback socket and sends real multipart HTTP requests using `httpx`.
+`python3 -m scripts.e2e_clamav_upload` passed: clean upload 202 and one queued
+row; EICAR 422 and unavailable scanner 503 without additional rows. The
+server and temporary SQLite queue were stopped and removed. The 13 focused
+scanner/job tests and `py_compile` passed again. This closes the network HTTP
+path check on one host; RAGFlow worker completion, multi-host durability and
+production scanner availability remain unproven.
