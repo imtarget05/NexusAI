@@ -103,6 +103,12 @@ def create_app(config=None):
             gateway.validate_document_content(file.filename, data)
         except ValueError:
             raise HTTPException(422, "invalid_document") from None
+        try:
+            await run_in_threadpool(gateway._scan_document_with_clamd, data, cfg)
+        except gateway.MalwareDetectedError:
+            raise HTTPException(422, "malware_detected") from None
+        except gateway.MalwareScannerUnavailableError:
+            raise HTTPException(503, "malware_scanner_unavailable") from None
         job, status, replay = await run_in_threadpool(
             enqueue, cfg, owner, dataset_id, digest(idempotency_key), file.filename, data)
         if replay:

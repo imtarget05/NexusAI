@@ -2,8 +2,45 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from fastapi.testclient import TestClient
 
 import nexusai_jobs as jobs
+
+
+class UploadScanBoundaryTests(unittest.TestCase):
+    def test_scanner_rejects_before_queuing_document_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            cfg = {'jobs': directory + '/jobs.db', 'tenant_tokens': {'private-token': ['kb']},
+                   'timeout': 30, 'malware_scan_required': True}
+            client = TestClient(jobs.create_app(cfg))
+            headers = {'Authorization': 'Bearer private-token', 'Idempotency-Key': 'upload-1'}
+
+            def upload():
+                return client.post('/v1/documents', headers=headers, data={'dataset_id': 'kb'},
+                                   files={'file': ('policy.txt', b'Synthetic policy text.')})
+
+            with patch.object(jobs.gateway, '_scan_document_with_clamd',
+                              side_effect=jobs.gateway.MalwareDetectedError):
+                infected = upload()
+            self.assertEqual(infected.status_code, 422)
+            self.assertEqual(infected.json()['detail'], 'malware_detected')
+            self.assertFalse(Path(cfg['jobs']).exists())
+
+            with patch.object(jobs.gateway, '_scan_document_with_clamd',
+                              side_effect=jobs.gateway.MalwareScannerUnavailableError):
+                unavailable = upload()
+            self.assertEqual(unavailable.status_code, 503)
+            self.assertEqual(unavailable.json()['detail'], 'malware_scanner_unavailable')
+            self.assertFalse(Path(cfg['jobs']).exists())
+
+            with patch.object(jobs.gateway, '_scan_document_with_clamd') as scanner:
+                accepted = upload()
+            self.assertEqual(accepted.status_code, 202)
+            scanner.assert_called_once_with(b'Synthetic policy text.', cfg)
+            with jobs.connect(cfg) as db:
+                rows = db.execute('SELECT content,status FROM uploads').fetchall()
+            self.assertEqual([tuple(row) for row in rows],
+                             [(b'Synthetic policy text.', 'queued')])
 
 
 class UploadDeadlineTests(unittest.TestCase):

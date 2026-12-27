@@ -41,6 +41,22 @@ Hosted [NexusAI CI run 51916448836](https://github.com/imtarget05/NexusAI/action
 
 The upload worker now passes `NEXUSAI_CLAMD_HOST` into the gateway scanner configuration, matching the chat gateway setting. A focused configuration test and the full 185-test Python suite passed locally on 2026-12-26. This permits an explicitly configured private scanner endpoint; it does not turn the SQLite queue into a multi-host store or prove scanner availability over a private network.
 
+## Scan before queue persistence, 27 Dec 2026
+
+The async upload API now calls required clamd INSTREAM scanning before it
+persists document bytes in its SQLite job queue. The worker retains its scan
+before the RAGFlow upload. The API maps a detected signature to 422 and an
+unavailable scanner to 503; neither rejection creates a queue file. A focused
+FastAPI TestClient regression passed these two denial cases and the clean
+enqueue case. A separate probe against the running local ClamAV container
+returned 422 for the standard EICAR fixture with no queue file, then 202 for
+a clean synthetic text file. The full local Python suite passed **186/186**.
+
+This proves the API pre-persistence boundary in one process with a local
+scanner. It does not prove multi-host queue durability, scanner redundancy,
+malware detection beyond the test signature or a full RAGFlow upload from
+this probe. AI-14 remains partial.
+
 The job store now rejects an existing SQLite file with any group/other mode
 bits and rejects a configured symlink before touching the path. Newly created
 files request mode 0600. This protects queued document bytes against common
