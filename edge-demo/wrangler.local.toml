@@ -1,0 +1,8 @@
+name = "nexusai-edge-local"
+compatibility_date = "2026-08-20"
+pages_build_output_dir = "public-demo"
+
+[[d1_databases]]
+binding = "DEMO_DB"
+database_name = "nexusai-edge-local"
+database_id = "33333333-3333-4333-8333-333333333333"

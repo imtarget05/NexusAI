@@ -19,8 +19,33 @@ jobs:
       - run: npm ci --prefix scripts/browser-fixture --ignore-scripts --no-audit --no-fund
       - name: Chrome gateway UI with isolated retrieval and model doubles
         run: python -m scripts.e2e_nexus_browser_fixture
-      - name: Public demo browser flow and unsupported answer refusal
-        run: npm --prefix scripts/browser-fixture run test:public-demo
+  edge-demo-d1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --prefix scripts/edge-demo --ignore-scripts --no-audit --no-fund
+      - run: npm ci --prefix scripts/browser-fixture --ignore-scripts --no-audit --no-fund
+      - name: Seed isolated D1 fixture
+        run: |
+          scripts/edge-demo/node_modules/.bin/wrangler d1 execute nexusai-edge-local --local --config edge-demo/wrangler.local.toml --persist-to "$RUNNER_TEMP/nexusai-edge-state" --file edge-demo/schema.sql
+          scripts/edge-demo/node_modules/.bin/wrangler d1 execute nexusai-edge-local --local --config edge-demo/wrangler.local.toml --persist-to "$RUNNER_TEMP/nexusai-edge-state" --file edge-demo/seed.sql
+      - name: Run Pages Functions locally
+        run: |
+          scripts/edge-demo/node_modules/.bin/wrangler pages dev public-demo --d1 DEMO_DB=33333333-3333-4333-8333-333333333333 --binding TEST_EXTRACTIVE=1 --compatibility-date 2026-08-20 --persist-to "$RUNNER_TEMP/nexusai-edge-state" --port 8795 --ip 127.0.0.1 > "$RUNNER_TEMP/nexusai-edge.log" 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8795/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/nexusai-edge.log"
+          exit 1
+      - name: Scoped D1, answer, citation and denial contract
+        run: EDGE_DEMO_URL=http://127.0.0.1:8795 node scripts/edge_demo_smoke.mjs
+      - name: Chrome edge demo flow
+        run: PUBLIC_DEMO_URL=http://127.0.0.1:8795 node scripts/browser-fixture/public_smoke.cjs
   python:
     runs-on: ubuntu-latest
     steps:

@@ -1,0 +1,27 @@
+INSERT OR IGNORE INTO demo_documents(doc_id,title,scope) VALUES
+  ('changes','Đổi và hủy vé','ticket'),
+  ('disruption','Gián đoạn dịch vụ','ticket'),
+  ('schedule','Lịch trình','both'),
+  ('support','Hỗ trợ hành khách','both'),
+  ('accessibility','Hỗ trợ tiếp cận','both'),
+  ('luggage','Hành lý','bag');
+INSERT OR IGNORE INTO demo_chunks(doc_id,line_index,text) VALUES
+  ('changes',0,'Khách được đổi ngày một lần đến trước giờ khởi hành 24 tiếng, phí đổi là 100.000 đồng.'),
+  ('changes',1,'Yêu cầu hủy trước giờ khởi hành ít nhất 48 tiếng được hoàn 80 phần trăm giá vé.'),
+  ('changes',2,'Hủy vé dưới 48 tiếng trước giờ khởi hành không được hoàn tiền.'),
+  ('changes',3,'Finance phải kiểm tra tình trạng đơn trước mỗi yêu cầu hoàn tiền.'),
+  ('disruption',0,'Nếu đơn vị vận hành hủy chuyến TR-9001, hành khách có thể chọn hoàn toàn bộ giá vé hoặc đổi chuyến không mất phí đổi.'),
+  ('disruption',1,'Nếu giờ khởi hành chậm hơn 60 phút, hành khách có thể chọn chờ hoặc hủy để được hoàn toàn bộ giá vé.'),
+  ('disruption',2,'Finance phải xác minh tình trạng đơn trước khi chi trả bất kỳ khoản hoàn tiền nào.'),
+  ('schedule',0,'Chuyến TR-9001 khởi hành từ Thành phố Hồ Chí Minh lúc 08:30 giờ Đông Dương và đến Đà Lạt lúc 12:15 giờ Đông Dương.'),
+  ('schedule',1,'Thời gian di chuyển theo lịch là 3 giờ 45 phút.'),
+  ('schedule',2,'Cửa lên xe đóng 15 phút trước giờ khởi hành.'),
+  ('support',0,'Hỗ trợ hành khách TR-9001 làm việc mỗi ngày từ 06:00 đến 22:00 giờ Đông Dương.'),
+  ('support',1,'Khi yêu cầu thay đổi thông tin liên hệ, hành khách cần cung cấp mã đặt chỗ.'),
+  ('support',2,'Không có dịch vụ hỗ trợ qua đêm ngoài khung giờ được nêu.'),
+  ('accessibility',0,'Hành khách phải yêu cầu hỗ trợ lên xe không bậc thang ít nhất 24 giờ trước giờ khởi hành.'),
+  ('accessibility',1,'Dụng cụ hỗ trợ di chuyển được vận chuyển miễn phí nếu vừa khu vực lưu trữ được chỉ định trên xe.'),
+  ('accessibility',2,'Nhân viên xác nhận điểm lên xe sau khi nhận mã đặt chỗ.'),
+  ('luggage',0,'Mỗi hành khách được ký gửi miễn phí một kiện nặng tối đa 20 kg.'),
+  ('luggage',1,'Mỗi hành khách được mang một kiện hành lý xách tay nặng tối đa 7 kg.'),
+  ('luggage',2,'Mức giá vé tiêu chuẩn không nhận hành lý vượt quá định mức.');

@@ -1,8 +1,8 @@
 # NexusAI — Enterprise RAG and Agent Platform
 
-[Try NexusAI in your browser](https://nexusai-lab-tan.pages.dev/) · Synthetic interactive simulation. The backend and its dependencies run separately.
+[Try NexusAI in your browser](https://nexusai-lab-tan.pages.dev/) · Synthetic knowledge desk. The public Pages API uses D1 and Workers AI to select cited source lines; the RAGFlow gateway and its dependencies run separately on local infrastructure.
 
-The [public browser smoke](docs/validation/public-demo-browser.md) verifies scope, sources, abstention and mobile behavior; the local HTTP gateway has a separate browser fixture.
+The [public edge demo checks](docs/validation/public-demo-browser.md) verify scoped D1 retrieval, sources, abstention, history and mobile behavior; the local HTTP gateway has a separate browser fixture. Demo scopes are self-selected and do not establish enterprise identity.
 The [no-cost hosting decision](docs/NO_COST_HOSTING_DECISION.md) records why this URL is not yet a full-stack deployment.
 
 This public source snapshot excludes private history and raw local execution logs. Evidence notes refer to local development revisions. Use only synthetic data and replace example credentials before running services.
