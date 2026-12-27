@@ -1,0 +1,499 @@
+{
+  "project_commit": "86d00f946ee010fe08053b7b98aa21a63b6a89c6",
+  "missing_count": 123,
+  "source_count": 22,
+  "missing_links": [
+    {
+      "source": "docs/AI-eval-corpus-evidence.md",
+      "target": "evidence/nexusai-eval-corpus-structural-20261221T144345Z.json"
+    },
+    {
+      "source": "docs/AI-eval-corpus-evidence.md",
+      "target": "evidence/nexusai-lexical-baseline-20261221T160317Z.json"
+    },
+    {
+      "source": "docs/AI-eval-corpus-evidence.md",
+      "target": "evidence/nexusai-gemma-readiness-20261221T172509Z.json"
+    },
+    {
+      "source": "docs/AI-eval-corpus-evidence.md",
+      "target": "evidence/nexusai-gemma-readiness-20261222T053843Z.json"
+    },
+    {
+      "source": "docs/AI-eval-corpus-evidence.md",
+      "target": "evidence/nexusai-lexical-baseline-current-20261221T171415Z.json"
+    },
+    {
+      "source": "docs/AI-eval-corpus-evidence.md",
+      "target": "evidence/nexusai-lexical-baseline-current-20261221T183255Z.json"
+    },
+    {
+      "source": "docs/AI-eval-corpus-evidence.md",
+      "target": "evidence/nexusai-lexical-score-diagnostics-20261221T172650Z.json"
+    },
+    {
+      "source": "docs/AI-eval-corpus-evidence.md",
+      "target": "evidence/nexusai-lexical-baseline-current-20261222T092910Z.json"
+    },
+    {
+      "source": "docs/AI-eval-corpus-evidence.md",
+      "target": "evidence/nexusai-lexical-baseline-20261221T163600Z.json"
+    },
+    {
+      "source": "docs/AI-eval-corpus-evidence.md",
+      "target": "evidence/nexusai-lexical-expansion-v2-offline-20261222T1102Z.json"
+    },
+    {
+      "source": "docs/G02-ui-contract-blocker.md",
+      "target": "evidence/nexusai-chat-ui-targeted-py312-20261221T165809Z.log"
+    },
+    {
+      "source": "docs/G02-ui-contract-blocker.md",
+      "target": "evidence/nexusai-web-ui-fixture-node-20261221T165809Z.log"
+    },
+    {
+      "source": "docs/G02-ui-contract-blocker.md",
+      "target": "evidence/nexusai-isolated-regression-py312-20261221T165809Z.log"
+    },
+    {
+      "source": "docs/G03-restore-evidence.md",
+      "target": "evidence/nexusai-restore-self-contained-20261221T170000Z.json"
+    },
+    {
+      "source": "docs/G03-restore-evidence.md",
+      "target": "evidence/nexusai-restore-populated-source-20261221T160817Z.json"
+    },
+    {
+      "source": "docs/G03-restore-evidence.md",
+      "target": "evidence/nexusai-restore-self-contained-20261221T1834Z.json"
+    },
+    {
+      "source": "docs/G03-restore-evidence.md",
+      "target": "evidence/nexusai-restore-tests-py312-20261222T043916Z.log"
+    },
+    {
+      "source": "docs/G03-restore-evidence.md",
+      "target": "evidence/nexusai-restore-breaker-fixture-20261222T043806Z.json"
+    },
+    {
+      "source": "docs/G03-restore-evidence.md",
+      "target": "evidence/nexusai-restore-fixture-10runs-20261221T172306Z.json"
+    },
+    {
+      "source": "docs/G03-restore-evidence.md",
+      "target": "evidence/nexusai-restore-self-contained-20261221T150246Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-clamav-trivy-offline-20261221T161002Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-clamav-trivy-freshdb-20261222T081406Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-isolated-regression-py312-20261222T092804Z.log"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-gitleaks-current-20261222T093652Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-clamav-config-trivy-20261222T094017Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-clamav-local-stable-unpinned-trivy-offline-20261221T183518Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-clamav-trivy-offline-20261221T174928Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-python-audit-offline-availability-20261221T172008Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-python-direct-sbom-consistency-20261222T061524Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-python-dependency-offline-availability-current.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-python-trivy-cache-20261221.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-pip-audit-rerun-20261222T094836Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-full-unit-py312-20261222T093847Z.log"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-clamav-image-20261221.cdx.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-clamav-license-local-20261221.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-clamav-copyright-sources-20261221T162005Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-repo-trivy-current-20261221.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-repo-trivy-offline-20261221T162618Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-repo-trivy-offline-20261221T150500Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-repo-trivy-offline-20261221T151000Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-repo-trivy-offline-20261221T173004Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-gitleaks-source-20261221T151459Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-gitleaks-source-current-20261221T170200Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-gitleaks-history-current.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-gitleaks-scope-recheck-20261222T103407Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-full-unit-py312-20261222T081020Z.log"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-isolated-regression-py312-20261221T1751Z.log"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-isolated-regression-py312-20261221T170902Z.log"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-auth-isolation-py312-20261221T172859Z.log"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-storage-failclosed-py312-20261221T174622Z.log"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-security-targeted-py312-20261221T163806Z.log"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-gateway-nonsocket-py312-20261221T171000Z.log"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-gateway-inprocess-py312-20261221T171500Z.log"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-clamav-runtime-readonly-20261222T093019Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-clamav-stable-offline-20261222T1045Z.json"
+    },
+    {
+      "source": "docs/G06-security-evidence.md",
+      "target": "evidence/nexusai-clamav-derived-offline-20261222T1045Z.json"
+    },
+    {
+      "source": "docs/evidence/nexusai-ai16-ai17-inprocess-20261222T1231Z.md",
+      "target": "nexusai-full-unit-ai16-17-20261222T1231Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-ai16-human-review-status-20261222T1244Z.md",
+      "target": "nexusai-full-unit-human-review-harness-20261222T1244Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-ai17-ai18-final-check-20261222.md",
+      "target": "nexusai-python-full-suite-py315-20261222T-final.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-ai17-deadline-timeout-20261222T1238Z.md",
+      "target": "nexusai-full-unit-ai17-timeout-20261222T1238Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-approval-read-failclosed-20261222T095309Z.md",
+      "target": "nexusai-full-unit-py312-20261222T095309Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-approval-write-failclosed-20261222T095537Z.md",
+      "target": "nexusai-full-unit-py312-20261222T095537Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-clamav-rootless-config-20261222T1922Z.md",
+      "target": "nexusai-trivy-rootless-candidate-20261222T1922Z.json"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-gateway-fault-hardening-20261222T095946Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-ui-unit-20261222T100254Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-ui-node-20261222T100254Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-ui-contract-unit-20261222T100600Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-ui-contract-node-20261222T100600Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-clamav-config-rerun-20261222T100740Z.json"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-storage-shape-unit-20261222T100941Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-storage-shape-node-20261222T100941Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-read-corrupt-unit-20261222T101110Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-read-corrupt-node-20261222T101110Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-approval-execution-concurrency-unit-20261222T102916Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-approval-execution-concurrency-node-20261222T102916Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-replay-integrity-unit-20261222T101424Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-replay-integrity-node-20261222T101424Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-approval-invariant-unit-20261222T101547Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-approval-invariant-node-20261222T101547Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-approval-binding-unit-20261222T101843Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-approval-binding-node-20261222T101843Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-bionic-model-api-status-20261222T102009Z.json"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-integrity-model-unit-20261222T102044Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-integrity-model-node-20261222T102044Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-approval-state-unit-20261222T102309Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-approval-state-node-20261222T102309Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-reviewer-binding-unit-20261222T102505Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-reviewer-binding-node-20261222T102505Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-approval-reviewer-integrity-unit-20261222T102648Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-approval-reviewer-integrity-node-20261222T102648Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-approval-concurrency-unit-20261222T102808Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-approval-concurrency-node-20261222T102808Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-bionic-model-api-status-20261222T103857Z.json"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-python-unit-20261222T1040Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-expansion-v2-fixture-contract-20261222T1050Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-python-unit-20261222T1051Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-expansion-v2-harness-20261222T1052Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-python-unit-20261222T1053Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-expansion-v2-bootstrap-contract-20261222T1055Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-python-unit-20261222T1056Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-lexical-expansion-v2-offline-20261222T1102Z.json"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-lexical-expansion-v2-tests-20261222T1104Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-python-unit-20261222T1105Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-security-url-clamd-targeted-20261222T1109Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-current-local-status-20261222.md",
+      "target": "nexusai-python-unit-20261222T1108Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-g06-fresh-local-scan-20261222T1258Z.md",
+      "target": "nexusai-python-pip-audit-20261222T1258Z.json"
+    },
+    {
+      "source": "docs/evidence/nexusai-g06-fresh-local-scan-20261222T1258Z.md",
+      "target": "nexusai-clamav-current-fresh-db-20261222T1258Z.json"
+    },
+    {
+      "source": "docs/evidence/nexusai-g06-fresh-local-scan-20261222T1258Z.md",
+      "target": "nexusai-clamav-upstream-stable-fresh-db-20261222T1258Z.json"
+    },
+    {
+      "source": "docs/evidence/nexusai-model-attempts-failclosed-20261222T095111Z.md",
+      "target": "nexusai-full-unit-py312-20261222T095111Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-python312-suite-missing-deps-20261222T1217Z.md",
+      "target": "nexusai-python312-suite-missing-deps-20261222T1217Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-sbom-graph-regression-20261222T093300Z.md",
+      "target": "nexusai-full-unit-py312-20261222T093359Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-sbom-graph-regression-20261222T093300Z.md",
+      "target": "nexusai-full-unit-py312-20261222T093847Z.log"
+    },
+    {
+      "source": "docs/evidence/nexusai-security-release-20261222T092533Z.md",
+      "target": "nexusai-pip-audit-fresh-20261222T092533Z.json"
+    },
+    {
+      "source": "docs/evidence/nexusai-security-release-20261222T092533Z.md",
+      "target": "nexusai-pip-resolve-fresh-20261222T092533Z.json"
+    },
+    {
+      "source": "docs/evidence/nexusai-security-release-20261222T092533Z.md",
+      "target": "nexusai-python-resolved-sbom-20261222T092533Z.cdx.json"
+    },
+    {
+      "source": "docs/evidence/nexusai-security-release-20261222T092533Z.md",
+      "target": "nexusai-clamav-trivy-freshdb-20261222T081406Z.json"
+    },
+    {
+      "source": "docs/evidence/nexusai-security-release-20261222T092533Z.md",
+      "target": "nexusai-full-unit-py312-20261222T081020Z.log"
+    },
+    {
+      "source": "docs/validation/ai-15-langgraph.md",
+      "target": "../evidence/nexusai-python-full-suite-py315-20261222T1203Z.log"
+    },
+    {
+      "source": "docs/validation/ai-16-extended-eval.md",
+      "target": "../evidence/nexusai-full-unit-ai16-17-20261222T1231Z.log"
+    },
+    {
+      "source": "docs/validation/ai-16-policy.md",
+      "target": "../evidence/nexusai-python-full-suite-py315-20261222T1203Z.log"
+    },
+    {
+      "source": "docs/validation/ai-17-extended-trace.md",
+      "target": "../evidence/nexusai-full-unit-ai16-17-20261222T1231Z.log"
+    },
+    {
+      "source": "docs/validation/ai-17-extended-trace.md",
+      "target": "../evidence/nexusai-full-unit-ai17-timeout-20261222T1238Z.log"
+    },
+    {
+      "source": "docs/validation/ai-17-spans.md",
+      "target": "../evidence/nexusai-python-full-suite-py315-20261222T1210Z.log"
+    }
+  ]
+}

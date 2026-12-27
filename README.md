@@ -7,7 +7,7 @@ The [no-cost hosting decision](docs/NO_COST_HOSTING_DECISION.md) records why thi
 
 [Candidate source walkthrough](docs/G12_WALKTHROUGH.md) lists the code paths, tests and debugging exercises required for personal G12 sign-off.
 
-This public source snapshot excludes private history and raw local execution logs. Evidence notes refer to local development revisions. Use only synthetic data and replace example credentials before running services.
+This public source snapshot excludes private history and raw local execution logs. Evidence notes refer to local development revisions; [the evidence availability inventory](docs/EVIDENCE_AVAILABILITY.md) identifies historical links whose raw targets are absent from this repo. Use only synthetic data and replace example credentials before running services.
 
 This repository extends the Apache-2.0 RAGFlow runtime. The local RAGFlow image is pinned to v1.1.0 and its host services are bound to loopback by `infrastructure/ragflow-loopback.override.yml`.
 
