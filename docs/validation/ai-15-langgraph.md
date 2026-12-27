@@ -24,3 +24,22 @@ Run python scripts/e2e_graph_http.py on a POSIX host. Local Uvicorn over a loopb
 ## Evidence boundary (2026-12-22)
 
 The prior local E2E outcomes above are notes without raw logs in the repository; this continuation did not rerun the server/RAGFlow/model drills. It did run the current 157-test unit suite with Python 3.15; see [`../evidence/nexusai-python-full-suite-py315-20261222T1203Z.log`](../evidence/nexusai-python-full-suite-py315-20261222T1203Z.log). That environment had LangGraph 0.2.76, while `requirements-jobs.txt` pins 1.3.5. The compatibility path was exercised on 0.2.76; the exact pinned dependency set and AI-15-T live oracle remain unverified. AI-15-T stays IN_PROGRESS.
+
+## Current pinned local worker coordination recheck
+
+Using Python 3.12 with LangGraph 1.3.5, SQLite checkpointer 3.2.0, FastAPI
+0.162.2 and Uvicorn 0.41.0, `scripts/e2e_graph_http.py` passed the loopback
+HTTP/SSE, replay cursor, owner/ACL and checkpoint cleanup drill. The discovered
+Python suite passed 188 tests after adding `tests/test_graph_worker_lock.py`.
+
+Graph `advance` now holds a private POSIX `flock` file for the duration of a
+run. In the test, a second spawned process could not execute the queued thread
+while the lock was held. A spawned lock holder then exited with code 73;
+another process acquired the released OS lock, finished the run and persisted
+one terminal `done` event. The worker loop backs off instead of busy-spinning
+when a peer owns the lock. This prevents duplicate graph execution by two
+local processes sharing the same queue path and permits process-crash recovery
+after the OS releases the lock. The test used a synthetic data-mode run, not
+RAGFlow retrieval, an external model call or a payment tool. Network file
+systems, separate hosts, distributed lease fencing, proxy SSE behavior and
+real corpus quality remain unverified. AI-15 remains partial.

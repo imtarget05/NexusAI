@@ -1,9 +1,14 @@
 """Owner-bound sandbox LangGraph runs backed by a private SQLite file."""
 import json
 import inspect
+import fcntl
 import os
+import stat
 import time
 import uuid
+from contextlib import contextmanager
+from functools import wraps
+from pathlib import Path
 from typing import Literal, TypedDict
 
 from fastapi import FastAPI, Header, HTTPException
@@ -145,6 +150,39 @@ def invoke_checkpointed(app, state, options):
     """Use synchronous checkpoint durability when supported by the installed LangGraph API."""
     kwargs = {'durability': 'sync'} if 'durability' in inspect.signature(app.invoke).parameters else {}
     return app.invoke(state, options, **kwargs)
+
+
+@contextmanager
+def graph_worker_lock(cfg):
+    """Fence independent local worker processes; a crash releases this OS lock."""
+    path=Path(str(cfg["jobs"])+".graph.worker.lock")
+    path.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+    fd=os.open(path,os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
+    try:
+        if stat.S_IMODE(os.fstat(fd).st_mode) & 0o077:
+            raise PermissionError("graph_worker_lock_permissions")
+        try:
+            fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:
+            yield False
+        else:
+            try:
+                yield True
+            finally:
+                fcntl.flock(fd,fcntl.LOCK_UN)
+    finally:
+        os.close(fd)
+
+
+def fenced_worker(operation):
+    @wraps(operation)
+    def run(cfg,rid,pause=False):
+        with graph_worker_lock(cfg) as acquired:
+            if not acquired:
+                return False
+            operation(cfg,rid,pause=pause)
+            return True
+    return run
 
 
 def create_app(config=None):
@@ -299,8 +337,9 @@ def create_app(config=None):
     return app
 
 
+@fenced_worker
 def advance(cfg, rid, pause=False):
-    # One local worker. The durable run ID, never a client conversation ID, selects the checkpoint.
+    # The durable run ID, never a client conversation ID, selects the checkpoint.
     with connect(cfg) as db:
         db.execute("BEGIN IMMEDIATE")
         row=db.execute("SELECT * FROM graph_runs WHERE id=?",(rid,)).fetchone()
@@ -421,6 +460,7 @@ if __name__=="__main__":
         with connect(cfg) as db:
             row=db.execute("SELECT id FROM graph_runs WHERE status IN ('QUEUED','RUNNING') OR (status='WAITING_APPROVAL' AND deadline<=?) ORDER BY rowid LIMIT 1",(time.time(),)).fetchone()
         if row:
-            advance(cfg,row[0])
+            if not advance(cfg,row[0]):
+                time.sleep(0.5)
         else:
             time.sleep(0.5)
