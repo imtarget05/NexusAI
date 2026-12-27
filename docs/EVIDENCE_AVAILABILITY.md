@@ -17,6 +17,7 @@ directory, or Downloads search. No replacement artifacts were fabricated.
 For current, independently accessible checks, use the
 [hosted CI runs](https://github.com/imtarget05/NexusAI/actions) tied to a
 specific commit, the [browser fixture](validation/browser-gateway-fixture.md),
+the [live local ClamAV HTTP probe](validation/ai-14-clamav-live-20261226.md),
 and the [public demo validation](validation/public-demo-browser.md). Those
 checks have their own stated scope and do not replace missing corpus review,
 multi-host durability, or full RAGFlow production evidence.

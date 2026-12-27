@@ -1,5 +1,18 @@
 # AI-14 local ClamAV gateway scan, 26 Dec 2026
 
+## Fresh HTTP rerun, 27 Dec 2026
+
+At `2026-12-27T12:38:01Z`, commit `9581aa1` reran
+`python3 -m scripts.e2e_clamav_upload` against the healthy loopback
+`infrastructure-clamav-1` container. The command exited 0 with
+`PASS loopback HTTP upload and live clamd: clean queued, EICAR/outage denied
+before persistence`. The running image ID was
+`sha256:d2546c46f93c51358ebe0ccc4d2cbd64d6e46d14cc347710ff0a08bcaa2ef233`;
+`clamd --version` reported `ClamAV 1.5.5/28222/Sat Dec 26 06:27:06 2026`.
+This is a fresh local HTTP result using the checked-in script and the same
+synthetic fixtures. It does not resolve multi-host scanner availability or
+validate the RAGFlow worker after a scanned upload.
+
 At `2026-12-26T07:02:06Z`, the existing `infrastructure-clamav-1` container was running and healthy on the loopback `127.0.0.1:13310` port. Its image ID was `sha256:d2546c46f93c51358ebe0ccc4d2cbd64d6e46d14cc347710ff0a08bcaa2ef233`, and `clamd --version` reported `ClamAV 1.5.5/28219/Tue Dec 22 06:27:30 2026`. A direct clamd `zPING` returned `PONG`.
 
 Using `nexusai_gateway._scan_document_with_clamd` with scanning required, a synthetic clean policy byte string was accepted and the standard EICAR antivirus test string raised `MalwareDetectedError`. Pointing the same gateway scan function to an unused loopback port raised `MalwareScannerUnavailableError`; the document was not accepted. All three probes ran in the current Python interpreter against the existing local scanner. They did not modify the running scanner or upload to RAGFlow.
