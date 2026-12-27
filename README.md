@@ -5,6 +5,8 @@
 The [public edge demo checks](docs/validation/public-demo-browser.md) verify scoped D1 retrieval, sources, abstention, history and mobile behavior; the local HTTP gateway has a separate browser fixture. Demo scopes are self-selected and do not establish enterprise identity.
 The [no-cost hosting decision](docs/NO_COST_HOSTING_DECISION.md) records why this URL is not yet a full-stack deployment.
 
+[Candidate source walkthrough](docs/G12_WALKTHROUGH.md) lists the code paths, tests and debugging exercises required for personal G12 sign-off.
+
 This public source snapshot excludes private history and raw local execution logs. Evidence notes refer to local development revisions. Use only synthetic data and replace example credentials before running services.
 
 This repository extends the Apache-2.0 RAGFlow runtime. The local RAGFlow image is pinned to v1.1.0 and its host services are bound to loopback by `infrastructure/ragflow-loopback.override.yml`.
