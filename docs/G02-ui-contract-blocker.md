@@ -1,12 +1,14 @@
 # G02 NexusAI browser UI contract blocker
 
-Status: **PARTIAL**. A local browser desk now calls the implemented gateway chat
-route. The workspace API contract describes proposed extensions and still does
-not match the actual route; no real browser smoke has been run.
+Status: **PARTIAL**. A local browser desk calls the implemented gateway chat
+route. A [Chrome fixture run](validation/browser-gateway-fixture.md) now exercises
+that route with synthetic retrieval and model responses. The historical
+workspace API contract still describes extensions that do not match the actual
+route; the fixture does not establish full RAGFlow deployment.
 
 ## Evidence checked
 
-- Workspace API contract [`04_API_CONTRACTS.md`](../../specifications/Enterprise_Portfolio_Spec/04_API_CONTRACTS.md)
+- Historical workspace API contract `04_API_CONTRACTS.md` (not included in this standalone repo)
   defines `POST /v1/chat` request fields `kb_ids`, `question`, `stream`, and
   `conversation_id`, and response fields `answer`, `citations`, `abstained`,
   `trace_id`, and `model_version`. It also specifies SSE events when streaming
