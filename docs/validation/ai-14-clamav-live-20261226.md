@@ -33,3 +33,9 @@ server and temporary SQLite queue were stopped and removed. The 13 focused
 scanner/job tests and `py_compile` passed again. This closes the network HTTP
 path check on one host; RAGFlow worker completion, multi-host durability and
 production scanner availability remain unproven.
+
+Hosted [run 52105915582](https://github.com/imtarget05/NexusAI/actions/runs/52105915582)
+for commit `30cad8c` passed Python, browser and edge D1 jobs. A separate
+public URL API smoke on 27 Dec 2026 passed scoped retrieval, citation,
+abstention, Workers AI model selection and history. That public edge test is
+separate from the private ClamAV upload service.
