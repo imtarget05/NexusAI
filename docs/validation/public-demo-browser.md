@@ -28,5 +28,9 @@ The `edge-demo-d1` CI job repeats this setup. For the deployed URL, set both
 URLs to `https://nexusai-lab-tan.pages.dev` and `EDGE_REQUIRE_AI=1` for the
 API smoke. The latter verifies the production model binding is actually used.
 
-Local results on 27 Dec 2026: both API and Chrome browser smoke passed against
-Wrangler D1. Remote production and hosted CI verification are pending.
+Results on 27 Dec 2026: both API and Chrome browser smoke passed against local
+Wrangler D1 and the production Pages URL. The remote API smoke required and
+observed the `@cf/zai-org/glm-4.7-flash` model identifier. GitHub Actions
+[run 52065982127](https://github.com/imtarget05/NexusAI/actions/runs/52065982127)
+passed `edge-demo-d1`, gateway browser, and Python jobs. Remote smoke covers
+this narrow synthetic slice; it does not establish RAGFlow or Ollama quality.

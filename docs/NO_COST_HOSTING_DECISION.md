@@ -1,12 +1,21 @@
-# No-cost hosting decision, 26 Dec 2026
+# No-cost hosting decision, 27 Dec 2026
 
-The separate public URL, <https://nexusai-lab-tan.pages.dev/>, returned HTTP
-200 on 26 Dec 2026. Its checked-in `public-demo/` code is a synthetic browser
-interaction. It does not host the RAGFlow retrieval stack, model runtime,
-ClamAV, or the persistent tenant/job ledger.
-Cloudflare's [Pages pricing](https://developers.cloudflare.com/pages/functions/pricing/)
-states that static asset requests do not invoke Functions and are free and
-unlimited; this demo currently has no Pages Functions.
+The separate public URL, <https://nexusai-lab-tan.pages.dev/>, now runs a
+synthetic knowledge desk on Pages Functions, D1, and Workers AI. Its data and
+self-selected roles are examples. It does not host RAGFlow, Ollama, ClamAV, or
+the local tenant/job ledger. Remote API and Chrome checks passed on 27 Dec;
+see [the evidence](validation/public-demo-browser.md).
+
+The account owner confirmed Workers Free. Cloudflare's [Pages Functions
+pricing](https://developers.cloudflare.com/pages/functions/pricing/) counts
+Functions against the Workers Free daily request allowance, while static
+assets remain free. [D1 Free limits](https://developers.cloudflare.com/d1/platform/pricing/)
+hard-stop at the daily read/write quotas. [Workers AI Free
+allocation](https://developers.cloudflare.com/workers-ai/platform/pricing/)
+hard-stops at its daily neuron allowance; the selected
+[GLM 4.7 Flash model](https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/)
+is Free-eligible. The app adds a 100 model-call daily D1 cap. Availability can
+stop at these ceilings; the demo does not promise a service level.
 
 The local runtime uses RAGFlow plus its search/storage dependencies, a model
 endpoint, and ClamAV. Render's [Free plan documentation](https://render.com/docs/free)
@@ -18,7 +27,6 @@ monthly Free instance hours. Supplementary bandwidth/build usage may be billed
 when a payment method is configured; payment and spend-limit state have not
 been verified here.
 
-Do not publish the gateway alone as a working RAG demo without its actual
+Do not publish the gateway alone as a working RAGFlow demo without its actual
 retrieval, scanner, model, and tenant storage dependencies. Keep operator tokens
-and admin routes private. The current Pages URL is an interaction preview, not
-a hosted RAG quality or persistence result.
+and admin routes private. The Pages URL demonstrates only the edge slice above.
