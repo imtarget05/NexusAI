@@ -5,3 +5,20 @@ At `2026-12-26T07:02:06Z`, the existing `infrastructure-clamav-1` container was 
 Using `nexusai_gateway._scan_document_with_clamd` with scanning required, a synthetic clean policy byte string was accepted and the standard EICAR antivirus test string raised `MalwareDetectedError`. Pointing the same gateway scan function to an unused loopback port raised `MalwareScannerUnavailableError`; the document was not accepted. All three probes ran in the current Python interpreter against the existing local scanner. They did not modify the running scanner or upload to RAGFlow.
 
 This proves the local gateway scanner protocol and fail-closed behavior for those fixtures at that time. It does not prove that every API upload traverses the scanner, that the signature database catches unknown malware, multi-host availability, current image vulnerability remediation, or production readiness. AI-14 and G06 remain partial.
+
+## Upload API integration follow-up, 27 Dec 2026
+
+Ran `python3 -m scripts.e2e_clamav_upload` against the healthy local
+`infrastructure-clamav-1` socket at `127.0.0.1:13310` (ClamAV
+`1.5.5/28222`; same image ID above). The FastAPI TestClient exercised the
+real `/v1/documents` multipart handler with its scanner call; no scanner
+method was mocked. A clean synthetic text file returned 202 and was the one
+queued SQLite row. The standard EICAR test string returned 422, and a closed
+loopback scanner port returned 503; neither added a row. The queue database
+was temporary and removed. `python3 -m unittest tests.test_async_jobs
+tests.test_nexus_clamd_protocol -q` passed 13 tests; `py_compile` passed.
+
+This proves the ASGI upload path scans before queue persistence for these
+fixtures. It did not start the RAGFlow worker or send a real network HTTP
+request, and it does not establish scanner availability across hosts or
+production malware protection. AI-14 remains partial on those conditions.
