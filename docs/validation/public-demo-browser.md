@@ -34,3 +34,11 @@ observed the `@cf/zai-org/glm-4.7-flash` model identifier. GitHub Actions
 [run 52065982127](https://github.com/imtarget05/NexusAI/actions/runs/52065982127)
 passed `edge-demo-d1`, gateway browser, and Python jobs. Remote smoke covers
 this narrow synthetic slice; it does not establish RAGFlow or Ollama quality.
+
+At 06:45 UTC on 27 Dec 2026, repeated the public API smoke with
+`EDGE_DEMO_URL=https://nexusai-lab-tan.pages.dev EDGE_REQUIRE_AI=1 node scripts/edge_demo_smoke.mjs`:
+PASS. This checked scope isolation, citation/abstention, persisted history,
+and the production Workers AI model identifier. It does not include human
+review of answer quality.
+The same public URL passed Chrome browser smoke again on 27 Dec 2026:
+grounded answer, cross-scope denial, history, reset, and mobile layout.
