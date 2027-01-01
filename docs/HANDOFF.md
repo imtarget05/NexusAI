@@ -21,6 +21,10 @@
 
 All tests use local/synthetic behavior. Live RAGFlow, model quality, latency, and cloud hosting were not tested.
 
+### Session 2 revalidation
+
+On 2027-01-01, reran `python3 -m unittest discover -s tests -v` on the existing feature branch and HEAD `24fb1e51068fa5155230f927c83612b6fde026db`. Raw result: `Ran 190 tests in 90.322s` / `OK`. No source changes were needed for this revalidation.
+
 ## Scope and next action
 
 The fix makes new upstream document names tenant-specific and retries query the persisted name from the tenant's existing idempotency record. Dataset authorization and ACL still govern retrieval. No dependency, model, or dataset changed; the repository README records RAGFlow v1.1.0 as Apache-2.0. There is no tracked root `LICENSE` in the checked-out base.
