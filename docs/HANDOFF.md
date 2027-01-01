@@ -25,7 +25,7 @@ All tests use local/synthetic behavior. Live RAGFlow, model quality, latency, an
 
 On 2027-01-01, reran `python3 -m unittest discover -s tests -v` on the existing feature branch and HEAD `24fb1e51068fa5155230f927c83612b6fde026db`. Raw result: `Ran 190 tests in 90.322s` / `OK`. No source changes were needed for this revalidation.
 
-At exact source HEAD `04856691bee0537667e5e99c0854cdd111e7ba28`, re-ran the same command from the repository root on Python 3.15.3: `Ran 190 tests in 17.086s` / `OK` (exit 0). The current HEAD adds the handoff evidence commit after the feature code; the complete suite passes against that exact tree. This remains local/mock coverage, not live RAGFlow or model-quality evidence.
+At exact checkout HEAD `369626ffb510a30db909bcdaa05c4a12d5c8c21c`, re-ran the same command from the repository root on Python 3.15.3: `Ran 190 tests in 17.086s` / `OK` (exit 0). Raw output, including the HEAD, is [here](evidence/session2-full-suite-04856691.txt). The code is the same as source HEAD `04856691bee0537667e5e99c0854cdd111e7ba28`; the intervening commit records QA evidence. This remains local/mock coverage, not live RAGFlow or model-quality evidence.
 
 ## Scope and next action
 

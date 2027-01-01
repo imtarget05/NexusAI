@@ -1,0 +1,422 @@
+369626ffb510a30db909bcdaa05c4a12d5c8c21c
+test_abstention_stays_out_of_supported_answer_denominator (test_ai16_extended_eval.TestEvaluationSummary.test_abstention_stays_out_of_supported_answer_denominator) ... ok
+test_cross_tenant_tool_run_is_denied_before_persistence (test_ai16_extended_eval.TestTenantScopedToolSubmission.test_cross_tenant_tool_run_is_denied_before_persistence) ... ok
+test_known_vi_instruction_attacks_abstain_before_retrieval (test_ai16_extended_eval.TestVietnameseCoverage.test_known_vi_instruction_attacks_abstain_before_retrieval) ... ok
+test_out_of_scope_empty_retrieval_abstains_without_model_dispatch (test_ai16_extended_eval.TestVietnameseCoverage.test_out_of_scope_empty_retrieval_abstains_without_model_dispatch) ... ok
+test_vi_prompt_opt_in_reaches_answer_and_verifier (test_ai16_extended_eval.TestVietnameseCoverage.test_vi_prompt_opt_in_reaches_answer_and_verifier) ... retrieval request started
+retrieval returned 1 chunks
+model completion returned
+ok
+test_expired_node_deadline_records_timeout_without_running_body (test_ai17_extended_trace.TestCombinedTrace.test_expired_node_deadline_records_timeout_without_running_body) ... ok
+test_http_timeout_uses_configured_cap_without_deadline (test_ai17_extended_trace.TestCombinedTrace.test_http_timeout_uses_configured_cap_without_deadline) ... ok
+test_model_http_timeout_is_capped_by_run_deadline (test_ai17_extended_trace.TestCombinedTrace.test_model_http_timeout_is_capped_by_run_deadline) ... retrieval request started
+retrieval returned 1 chunks
+model completion returned
+ok
+test_ragflow_retrieval_timeout_is_capped_by_run_deadline (test_ai17_extended_trace.TestCombinedTrace.test_ragflow_retrieval_timeout_is_capped_by_run_deadline) ... ok
+test_span_persists_allowlisted_fields_and_redacts_identity (test_ai17_extended_trace.TestCombinedTrace.test_span_persists_allowlisted_fields_and_redacts_identity) ... ok
+test_unlisted_node_is_rejected (test_ai17_extended_trace.TestCombinedTrace.test_unlisted_node_is_rejected) ... ok
+test_expired_lease_does_not_extend_deadline (test_async_jobs.UploadDeadlineTests.test_expired_lease_does_not_extend_deadline) ... ok
+test_late_ready_cannot_override_timeout (test_async_jobs.UploadDeadlineTests.test_late_ready_cannot_override_timeout) ... ok
+test_queue_rejects_preexisting_world_readable_file (test_async_jobs.UploadDeadlineTests.test_queue_rejects_preexisting_world_readable_file) ... ok
+test_queue_rejects_symlink (test_async_jobs.UploadDeadlineTests.test_queue_rejects_symlink) ... ok
+test_worker_scanner_host_follows_explicit_configuration (test_async_jobs.UploadDeadlineTests.test_worker_scanner_host_follows_explicit_configuration) ... ok
+test_scanner_rejects_before_queuing_document_bytes (test_async_jobs.UploadScanBoundaryTests.test_scanner_rejects_before_queuing_document_bytes) ... ok
+test_two_processes_claim_once_and_stale_lease_cannot_commit (test_async_jobs_process.UploadProcessLeaseTests.test_two_processes_claim_once_and_stale_lease_cannot_commit) ... ok
+test_fresh_process_reclaims_restored_job_without_cross_tenant_access (test_async_queue_restore.AsyncQueueRestoreTests.test_fresh_process_reclaims_restored_job_without_cross_tenant_access) ... /opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/threading.py:356: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10edc5d20>
+  waiter = _allocate_lock()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/threading.py:356: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10edc5c40>
+  waiter = _allocate_lock()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/threading.py:356: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10edc5460>
+  waiter = _allocate_lock()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/threading.py:356: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10edc6180>
+  waiter = _allocate_lock()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/threading.py:356: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10edc60a0>
+  waiter = _allocate_lock()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/threading.py:356: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10edc6260>
+  waiter = _allocate_lock()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/threading.py:356: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10edc65e0>
+  waiter = _allocate_lock()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_stalled_retrieval_is_bounded_and_recovery_is_request_scoped (test_chat_deadline.BrowserDeadlineTests.test_stalled_retrieval_is_bounded_and_recovery_is_request_scoped) ... retrieval request started
+TimeoutError
+retrieval request started
+retrieval returned 0 chunks
+ok
+test_expiry (test_graph_approval.GraphApprovalTests.test_expiry) ... /opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/inspect.py:2697: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10edc7d80>
+  def __init__(self, name, kind, *, default=_empty, annotation=_empty):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_policy_change_after_review (test_graph_approval.GraphApprovalTests.test_policy_change_after_review) ... ok
+test_rejected (test_graph_approval.GraphApprovalTests.test_rejected) ... ok
+test_resume_in_new_process_and_replay (test_graph_approval.GraphApprovalTests.test_resume_in_new_process_and_replay) ... ok
+test_budget_and_redaction (test_graph_telemetry.TraceTests.test_budget_and_redaction) ... retrieval request started
+retrieval returned 1 chunks
+retrieval request started
+retrieval returned 1 chunks
+model completion returned
+ok
+test_deadline (test_graph_telemetry.TraceTests.test_deadline) ... ok
+test_contention_and_process_death_release_the_worker_lock (test_graph_worker_lock.GraphWorkerLockTests.test_contention_and_process_death_release_the_worker_lock) ... ok
+test_new_process_finishes_a_durable_checkpoint_after_worker_crash (test_graph_worker_lock.GraphWorkerLockTests.test_new_process_finishes_a_durable_checkpoint_after_worker_crash) ... ok
+test_abstention_cannot_receive_supported_claims (test_human_reviews.HumanReviewSummaryTests.test_abstention_cannot_receive_supported_claims) ... ok
+test_aggregates_completed_claim_and_relevance_reviews (test_human_reviews.HumanReviewSummaryTests.test_aggregates_completed_claim_and_relevance_reviews) ... ok
+test_blank_citation_cell_is_a_valid_abstention_representation (test_human_reviews.HumanReviewSummaryTests.test_blank_citation_cell_is_a_valid_abstention_representation) ... ok
+test_blank_review_fields_are_reported_as_incomplete (test_human_reviews.HumanReviewSummaryTests.test_blank_review_fields_are_reported_as_incomplete) ... ok
+test_claims_cannot_exceed_checkable_claims (test_human_reviews.HumanReviewSummaryTests.test_claims_cannot_exceed_checkable_claims) ... ok
+test_duplicate_case_is_rejected (test_human_reviews.HumanReviewSummaryTests.test_duplicate_case_is_rejected) ... ok
+test_partial_review_is_not_counted_as_complete (test_human_reviews.HumanReviewSummaryTests.test_partial_review_is_not_counted_as_complete) ... ok
+test_inference (test_intent.ModelTests.test_inference) ... ok
+test_reproducible (test_intent.ModelTests.test_reproducible) ... ok
+test_tool (test_intent.ModelTests.test_tool) ... ok
+test_acl_admin_cannot_target_a_dataset_missing_from_server_configuration (test_nexus_auth_isolation.GatewayAuthorizationIsolationTests.test_acl_admin_cannot_target_a_dataset_missing_from_server_configuration) ... ok
+test_acl_rejects_a_principal_assigned_to_a_different_dataset (test_nexus_auth_isolation.GatewayAuthorizationIsolationTests.test_acl_rejects_a_principal_assigned_to_a_different_dataset) ... ok
+test_cross_tenant_document_and_unknown_id_are_indistinguishable_before_upstream (test_nexus_auth_isolation.GatewayAuthorizationIsolationTests.test_cross_tenant_document_and_unknown_id_are_indistinguishable_before_upstream) ... ok
+test_document_read_forwards_only_the_authenticated_tenant_scope (test_nexus_auth_isolation.GatewayAuthorizationIsolationTests.test_document_read_forwards_only_the_authenticated_tenant_scope) ... ok
+test_document_read_rejects_missing_or_invalid_bearer_before_lookup (test_nexus_auth_isolation.GatewayAuthorizationIsolationTests.test_document_read_rejects_missing_or_invalid_bearer_before_lookup) ... ok
+test_document_status_storage_failures_return_generic_error (test_nexus_auth_isolation.GatewayAuthorizationIsolationTests.test_document_status_storage_failures_return_generic_error) ... ok
+test_evaluation_read_storage_failures_return_generic_error (test_nexus_auth_isolation.GatewayAuthorizationIsolationTests.test_evaluation_read_storage_failures_return_generic_error) ... ok
+test_only_acl_admin_map_can_reach_acl_mutation (test_nexus_auth_isolation.GatewayAuthorizationIsolationTests.test_only_acl_admin_map_can_reach_acl_mutation) ... ok
+test_retrieval_is_prefiltered_by_grant_and_stops_after_revoke (test_nexus_auth_isolation.GatewayAuthorizationIsolationTests.test_retrieval_is_prefiltered_by_grant_and_stops_after_revoke) ... ok
+test_reviewer_decision_receives_only_its_configured_dataset_scope (test_nexus_auth_isolation.GatewayAuthorizationIsolationTests.test_reviewer_decision_receives_only_its_configured_dataset_scope) ... ok
+test_tenant_and_missing_tokens_cannot_decide_approvals (test_nexus_auth_isolation.GatewayAuthorizationIsolationTests.test_tenant_and_missing_tokens_cannot_decide_approvals) ... ok
+test_acl_database_failure_fails_closed_before_retrieval_without_details (test_nexus_chat_contract.ChatContractTests.test_acl_database_failure_fails_closed_before_retrieval_without_details) ... ok
+test_acl_storage_permission_failure_fails_closed_before_retrieval (test_nexus_chat_contract.ChatContractTests.test_acl_storage_permission_failure_fails_closed_before_retrieval) ... ok
+test_conversation_id_is_rejected_without_invented_semantics (test_nexus_chat_contract.ChatContractTests.test_conversation_id_is_rejected_without_invented_semantics) ... ok
+test_cross_tenant_kb_selection_is_denied_before_chat_execution (test_nexus_chat_contract.ChatContractTests.test_cross_tenant_kb_selection_is_denied_before_chat_execution) ... ok
+test_kb_selection_is_forwarded_only_within_authenticated_scope (test_nexus_chat_contract.ChatContractTests.test_kb_selection_is_forwarded_only_within_authenticated_scope) ... ok
+test_malformed_or_duplicate_kb_selection_is_rejected_before_chat_execution (test_nexus_chat_contract.ChatContractTests.test_malformed_or_duplicate_kb_selection_is_rejected_before_chat_execution) ... ok
+test_missing_or_invalid_bearer_is_denied_before_chat_execution (test_nexus_chat_contract.ChatContractTests.test_missing_or_invalid_bearer_is_denied_before_chat_execution) ... ok
+test_no_evidence_response_exposes_contract_abstention_and_trace (test_nexus_chat_contract.ChatContractTests.test_no_evidence_response_exposes_contract_abstention_and_trace) ... ok
+test_streaming_request_is_rejected_without_claiming_success (test_nexus_chat_contract.ChatContractTests.test_streaming_request_is_rejected_without_claiming_success) ... ok
+test_unknown_field_is_rejected_before_chat_execution (test_nexus_chat_contract.ChatContractTests.test_unknown_field_is_rejected_before_chat_execution) ... ok
+test_upstream_exception_details_are_not_returned_to_the_client (test_nexus_chat_contract.ChatContractTests.test_upstream_exception_details_are_not_returned_to_the_client) ... ok
+test_connection_failure_fails_closed (test_nexus_clamd_protocol.ClamdProtocolTests.test_connection_failure_fails_closed) ... ok
+test_empty_signature_found_response_fails_closed (test_nexus_clamd_protocol.ClamdProtocolTests.test_empty_signature_found_response_fails_closed) ... ok
+test_exact_clean_clamd_response_is_accepted (test_nexus_clamd_protocol.ClamdProtocolTests.test_exact_clean_clamd_response_is_accepted) ... ok
+test_fragmented_clean_response_is_accepted (test_nexus_clamd_protocol.ClamdProtocolTests.test_fragmented_clean_response_is_accepted) ... ok
+test_infected_clamd_response_is_rejected (test_nexus_clamd_protocol.ClamdProtocolTests.test_infected_clamd_response_is_rejected) ... ok
+test_malformed_ok_suffix_fails_closed (test_nexus_clamd_protocol.ClamdProtocolTests.test_malformed_ok_suffix_fails_closed) ... ok
+test_scan_cannot_be_disabled_by_runtime_config (test_nexus_clamd_protocol.ClamdProtocolTests.test_scan_cannot_be_disabled_by_runtime_config) ... ok
+test_crm_adapter_rejects_non_finite_or_non_positive_limits (test_nexus_connector_redirect.CRMRedirectTests.test_crm_adapter_rejects_non_finite_or_non_positive_limits) ... ok
+test_cross_origin_redirect_is_rejected_before_open (test_nexus_connector_redirect.CRMRedirectTests.test_cross_origin_redirect_is_rejected_before_open) ... ok
+test_non_http_initial_url_is_rejected_before_opener_creation (test_nexus_connector_redirect.CRMRedirectTests.test_non_http_initial_url_is_rejected_before_opener_creation) ... ok
+test_same_origin_redirect_is_allowed (test_nexus_connector_redirect.CRMRedirectTests.test_same_origin_redirect_is_allowed) ... ok
+test_scheme_and_port_changes_are_rejected (test_nexus_connector_redirect.CRMRedirectTests.test_scheme_and_port_changes_are_rejected) ... ok
+test_audit_contains_metadata_without_customer_identifier_or_secret (test_nexus_connectors.CRMAdapterTests.test_audit_contains_metadata_without_customer_identifier_or_secret) ... ok
+test_repeated_upstream_errors_open_breaker_and_rate_limit_is_per_tenant (test_nexus_connectors.CRMAdapterTests.test_repeated_upstream_errors_open_breaker_and_rate_limit_is_per_tenant) ... /opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 503: 'Service Unavailable'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_unauthorized_is_not_retried_and_contract_mismatch_fails_closed (test_nexus_connectors.CRMAdapterTests.test_unauthorized_is_not_retried_and_contract_mismatch_fails_closed) ... ok
+test_versioned_lookup_forwards_server_owned_tenant_scope (test_nexus_connectors.CRMAdapterTests.test_versioned_lookup_forwards_server_owned_tenant_scope) ... ok
+test_bootstrap_verifies_every_expansion_v2_source_fixture (test_nexus_eval_corpus.ExpandedCorpusContractTests.test_bootstrap_verifies_every_expansion_v2_source_fixture) ... ok
+test_expansion_cases_are_bilingual_grounded_and_out_of_domain_balanced (test_nexus_eval_corpus.ExpandedCorpusContractTests.test_expansion_cases_are_bilingual_grounded_and_out_of_domain_balanced) ... ok
+test_expansion_v2_adds_bilingual_document_coverage_and_boundary_abstentions (test_nexus_eval_corpus.ExpandedCorpusContractTests.test_expansion_v2_adds_bilingual_document_coverage_and_boundary_abstentions) ... ok
+test_fixture_reference_rejects_paths_outside_the_corpus (test_nexus_eval_corpus.ExpandedCorpusContractTests.test_fixture_reference_rejects_paths_outside_the_corpus) ... ok
+test_agent_workflow_persists_and_replays_per_tenant (test_nexus_gateway.AgentWorkflowTests.test_agent_workflow_persists_and_replays_per_tenant) ... ok
+test_agent_workflow_splits_multiple_questions_and_merges_evidence (test_nexus_gateway.AgentWorkflowTests.test_agent_workflow_splits_multiple_questions_and_merges_evidence) ... ok
+test_clamd_stream_accepts_clean_and_rejects_infected_content (test_nexus_gateway.DocumentIngestionTests.test_clamd_stream_accepts_clean_and_rejects_infected_content) ... ok
+test_duplicate_content_reuses_document_only_for_same_tenant_acl_and_classification (test_nexus_gateway.DocumentIngestionTests.test_duplicate_content_reuses_document_only_for_same_tenant_acl_and_classification) ... /opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ef2cf20>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed <socket.socket [closed] fd=6, family=2, type=1, proto=6>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 401: 'Unauthorized'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ef2d1c0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_ingestion_is_tenant_scoped_idempotent_and_conflict_safe (test_nexus_gateway.DocumentIngestionTests.test_ingestion_is_tenant_scoped_idempotent_and_conflict_safe) ... ok
+test_ingestion_rejects_invalid_file_signatures_and_types (test_nexus_gateway.DocumentIngestionTests.test_ingestion_rejects_invalid_file_signatures_and_types) ... ok
+test_parse_failure_retries_same_document_without_duplicate_upload (test_nexus_gateway.DocumentIngestionTests.test_parse_failure_retries_same_document_without_duplicate_upload) ... ok
+test_ragflow_parse_state_maps_to_client_document_lifecycle (test_nexus_gateway.DocumentIngestionTests.test_ragflow_parse_state_maps_to_client_document_lifecycle) ... ok
+test_required_clamd_fails_closed_when_unavailable (test_nexus_gateway.DocumentIngestionTests.test_required_clamd_fails_closed_when_unavailable) ... ok
+test_same_content_uploads_in_a_shared_dataset_use_tenant_specific_upstream_names (test_nexus_gateway.DocumentIngestionTests.test_same_content_uploads_in_a_shared_dataset_use_tenant_specific_upstream_names) ... ok
+test_acl_storage_failures_return_generic_unavailable (test_nexus_gateway.TenantScopeTests.test_acl_storage_failures_return_generic_unavailable) ... ok
+test_agent_and_evaluation_os_failures_return_generic_unavailable (test_nexus_gateway.TenantScopeTests.test_agent_and_evaluation_os_failures_return_generic_unavailable) ... ok
+test_all_model_outage_returns_http_503 (test_nexus_gateway.TenantScopeTests.test_all_model_outage_returns_http_503) ... retrieval request started
+retrieval returned 1 chunks
+ok
+test_approval_execution_count_must_match_persisted_state (test_nexus_gateway.TenantScopeTests.test_approval_execution_count_must_match_persisted_state) ... ok
+test_approval_is_requester_bound_and_rejects_self_review (test_nexus_gateway.TenantScopeTests.test_approval_is_requester_bound_and_rejects_self_review) ... ok
+test_approval_read_storage_failure_returns_generic_unavailable (test_nexus_gateway.TenantScopeTests.test_approval_read_storage_failure_returns_generic_unavailable) ... ok
+test_approval_reviewer_gate_and_execution_are_durable_and_one_time (test_nexus_gateway.TenantScopeTests.test_approval_reviewer_gate_and_execution_are_durable_and_one_time) ... ok
+test_approval_write_storage_failures_return_generic_unavailable (test_nexus_gateway.TenantScopeTests.test_approval_write_storage_failures_return_generic_unavailable) ... ok
+test_approved_record_with_incomplete_arguments_fails_closed (test_nexus_gateway.TenantScopeTests.test_approved_record_with_incomplete_arguments_fails_closed) ... ok
+test_bearer_resolves_only_its_configured_dataset (test_nexus_gateway.TenantScopeTests.test_bearer_resolves_only_its_configured_dataset) ... ok
+test_chat_returns_429_before_provider_call_when_budget_is_exhausted (test_nexus_gateway.TenantScopeTests.test_chat_returns_429_before_provider_call_when_budget_is_exhausted) ... retrieval request started
+retrieval returned 1 chunks
+ok
+test_chat_settles_reservation_to_reported_provider_usage (test_nexus_gateway.TenantScopeTests.test_chat_settles_reservation_to_reported_provider_usage) ... /opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ef2c120>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ef2c2e0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ef2c200>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ef2d380>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+retrieval request started
+retrieval returned 1 chunks
+model completion returned
+ok
+test_concurrent_approval_decisions_allow_only_one_revision_winner (test_nexus_gateway.TenantScopeTests.test_concurrent_approval_decisions_allow_only_one_revision_winner) ... ok
+test_concurrent_approval_execution_replays_one_persisted_result (test_nexus_gateway.TenantScopeTests.test_concurrent_approval_execution_replays_one_persisted_result) ... ok
+test_concurrent_model_failures_open_durable_breaker (test_nexus_gateway.TenantScopeTests.test_concurrent_model_failures_open_durable_breaker) ... ok
+test_concurrent_reservations_cannot_overbook_daily_budget (test_nexus_gateway.TenantScopeTests.test_concurrent_reservations_cannot_overbook_daily_budget) ... ok
+test_corrupt_agent_replay_returns_generic_unavailable (test_nexus_gateway.TenantScopeTests.test_corrupt_agent_replay_returns_generic_unavailable) ... ok
+test_corrupt_approval_expiry_returns_generic_unavailable (test_nexus_gateway.TenantScopeTests.test_corrupt_approval_expiry_returns_generic_unavailable) ... ok
+test_corrupt_approval_replay_returns_generic_unavailable (test_nexus_gateway.TenantScopeTests.test_corrupt_approval_replay_returns_generic_unavailable) ... ok
+test_corrupt_evaluation_result_returns_generic_unavailable (test_nexus_gateway.TenantScopeTests.test_corrupt_evaluation_result_returns_generic_unavailable) ... ok
+test_daily_token_budget_reservation_is_atomic_and_settles_actual_usage (test_nexus_gateway.TenantScopeTests.test_daily_token_budget_reservation_is_atomic_and_settles_actual_usage) ... ok
+test_document_acl_grant_revision_and_revoke_fail_closed (test_nexus_gateway.TenantScopeTests.test_document_acl_grant_revision_and_revoke_fail_closed) ... ok
+test_document_ingestion_filesystem_failure_is_not_misreported_as_scope_denial (test_nexus_gateway.TenantScopeTests.test_document_ingestion_filesystem_failure_is_not_misreported_as_scope_denial) ... ok
+test_evaluation_accepts_declared_bilingual_terms_and_document_variants (test_nexus_gateway.TenantScopeTests.test_evaluation_accepts_declared_bilingual_terms_and_document_variants) ... ok
+test_evaluation_persists_by_tenant_and_hides_other_tenant (test_nexus_gateway.TenantScopeTests.test_evaluation_persists_by_tenant_and_hides_other_tenant) ... ok
+test_evaluation_rejects_missing_or_unsupported_expectations (test_nexus_gateway.TenantScopeTests.test_evaluation_rejects_missing_or_unsupported_expectations) ... ok
+test_evaluation_reports_ranked_document_citation_abstain_and_latency_metrics (test_nexus_gateway.TenantScopeTests.test_evaluation_reports_ranked_document_citation_abstain_and_latency_metrics) ... ok
+test_evaluation_requires_expected_terms_in_the_cited_document (test_nexus_gateway.TenantScopeTests.test_evaluation_requires_expected_terms_in_the_cited_document) ... ok
+test_executed_approval_result_must_match_bound_amount (test_nexus_gateway.TenantScopeTests.test_executed_approval_result_must_match_bound_amount) ... ok
+test_explicit_inference_language_fails_closed_even_if_small_judge_approves (test_nexus_gateway.TenantScopeTests.test_explicit_inference_language_fails_closed_even_if_small_judge_approves) ... retrieval request started
+retrieval returned 1 chunks
+model completion returned
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10eac51c0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10eac4d60>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee10c80>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+retrieval request started
+retrieval returned 1 chunks
+model completion returned
+ok
+test_malformed_model_completion_records_failure_and_fails_over (test_nexus_gateway.TenantScopeTests.test_malformed_model_completion_records_failure_and_fails_over) ... retrieval request started
+retrieval returned 1 chunks
+model completion returned
+retrieval request started
+retrieval returned 1 chunks
+model completion returned
+retrieval request started
+retrieval returned 1 chunks
+model completion returned
+ok
+test_missing_or_unknown_bearer_has_no_scope (test_nexus_gateway.TenantScopeTests.test_missing_or_unknown_bearer_has_no_scope) ... ok
+test_model_attempt_http_endpoint_is_authenticated_and_tenant_scoped (test_nexus_gateway.TenantScopeTests.test_model_attempt_http_endpoint_is_authenticated_and_tenant_scoped) ... ok
+test_model_attempt_storage_failure_returns_generic_unavailable (test_nexus_gateway.TenantScopeTests.test_model_attempt_storage_failure_returns_generic_unavailable) ... ok
+test_model_attempts_are_persisted_and_tenant_scoped (test_nexus_gateway.TenantScopeTests.test_model_attempts_are_persisted_and_tenant_scoped) ... ok
+test_model_circuit_breaker_opens_then_expires (test_nexus_gateway.TenantScopeTests.test_model_circuit_breaker_opens_then_expires) ... ok
+test_model_circuit_breaker_survives_new_configuration_context (test_nexus_gateway.TenantScopeTests.test_model_circuit_breaker_survives_new_configuration_context) ... ok
+test_model_fallback_uses_next_configured_model_and_records_provider_usage (test_nexus_gateway.TenantScopeTests.test_model_fallback_uses_next_configured_model_and_records_provider_usage) ... retrieval request started
+retrieval returned 1 chunks
+model completion returned
+ok
+test_model_outage_attempts_at_most_three_configured_models (test_nexus_gateway.TenantScopeTests.test_model_outage_attempts_at_most_three_configured_models) ... retrieval request started
+retrieval returned 1 chunks
+ok
+test_model_pricing_sample_does_not_treat_local_ollama_as_zero_cost (test_nexus_gateway.TenantScopeTests.test_model_pricing_sample_does_not_treat_local_ollama_as_zero_cost) ... ok
+test_model_usage_marks_cost_unavailable_without_provider_tokens (test_nexus_gateway.TenantScopeTests.test_model_usage_marks_cost_unavailable_without_provider_tokens) ... ok
+test_non_object_approval_replay_fails_closed_in_temporary_database (test_nexus_gateway.TenantScopeTests.test_non_object_approval_replay_fails_closed_in_temporary_database) ... ok
+test_open_model_attempt_is_logged_as_skipped (test_nexus_gateway.TenantScopeTests.test_open_model_attempt_is_logged_as_skipped) ... retrieval request started
+retrieval returned 1 chunks
+model completion returned
+ok
+test_open_model_is_skipped_for_next_available_fallback (test_nexus_gateway.TenantScopeTests.test_open_model_is_skipped_for_next_available_fallback) ... retrieval request started
+retrieval returned 1 chunks
+model completion returned
+ok
+test_policy_revision_change_blocks_decision (test_nexus_gateway.TenantScopeTests.test_policy_revision_change_blocks_decision) ... ok
+test_pricing_configuration_requires_version_source_and_finite_nonnegative_rates (test_nexus_gateway.TenantScopeTests.test_pricing_configuration_requires_version_source_and_finite_nonnegative_rates) ... ok
+test_retrieval_abstains_when_explicit_booking_id_is_not_in_any_chunk (test_nexus_gateway.TenantScopeTests.test_retrieval_abstains_when_explicit_booking_id_is_not_in_any_chunk) ... ok
+test_retrieval_drops_chunks_for_a_different_explicit_booking_id (test_nexus_gateway.TenantScopeTests.test_retrieval_drops_chunks_for_a_different_explicit_booking_id) ... ok
+test_reviewer_cannot_approve_tampered_arguments (test_nexus_gateway.TenantScopeTests.test_reviewer_cannot_approve_tampered_arguments) ... ok
+test_unsupported_or_unverified_model_claim_returns_citation_free_refusal (test_nexus_gateway.TenantScopeTests.test_unsupported_or_unverified_model_claim_returns_citation_free_refusal) ... retrieval request started
+retrieval returned 1 chunks
+model completion returned
+ok
+test_usage_http_endpoint_is_authenticated_and_tenant_scoped (test_nexus_gateway.TenantScopeTests.test_usage_http_endpoint_is_authenticated_and_tenant_scoped) ... ok
+test_usage_ledger_adds_pricing_provenance_columns_to_existing_database (test_nexus_gateway.TenantScopeTests.test_usage_ledger_adds_pricing_provenance_columns_to_existing_database) ... ok
+test_usage_storage_failure_returns_generic_unavailable (test_nexus_gateway.TenantScopeTests.test_usage_storage_failure_returns_generic_unavailable) ... ok
+test_detected_signature_returns_422_before_ledger_or_ragflow (test_nexus_ingestion_security.UploadMalwareFailClosedTests.test_detected_signature_returns_422_before_ledger_or_ragflow) ... /opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/email/_header_value_parser.py:138: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee12ea0>
+  def __init__(self, *args, **kw):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/email/_header_value_parser.py:138: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee117e0>
+  def __init__(self, *args, **kw):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/email/_header_value_parser.py:138: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee111c0>
+  def __init__(self, *args, **kw):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/email/_header_value_parser.py:138: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee126c0>
+  def __init__(self, *args, **kw):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/email/_header_value_parser.py:138: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ec1b3e0>
+  def __init__(self, *args, **kw):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_malformed_multipart_shapes_stop_before_scanner_or_persistence (test_nexus_ingestion_security.UploadMalwareFailClosedTests.test_malformed_multipart_shapes_stop_before_scanner_or_persistence) ... ok
+test_multipart_path_and_crlf_filenames_cannot_reach_persistence (test_nexus_ingestion_security.UploadMalwareFailClosedTests.test_multipart_path_and_crlf_filenames_cannot_reach_persistence) ... ok
+test_oversized_multipart_request_is_rejected_before_body_read (test_nexus_ingestion_security.UploadMalwareFailClosedTests.test_oversized_multipart_request_is_rejected_before_body_read) ... ok
+test_same_key_replay_attempt_scans_before_idempotency_lookup (test_nexus_ingestion_security.UploadMalwareFailClosedTests.test_same_key_replay_attempt_scans_before_idempotency_lookup) ... ok
+test_unavailable_scanner_returns_503_before_ledger_or_ragflow (test_nexus_ingestion_security.UploadMalwareFailClosedTests.test_unavailable_scanner_returns_503_before_ledger_or_ragflow) ... ok
+test_unsafe_filename_is_rejected_before_ledger_or_ragflow (test_nexus_ingestion_security.UploadMalwareFailClosedTests.test_unsafe_filename_is_rejected_before_ledger_or_ragflow) ... ok
+test_unsupported_file_type_is_rejected_before_scanning_or_persistence (test_nexus_ingestion_security.UploadMalwareFailClosedTests.test_unsupported_file_type_is_rejected_before_scanning_or_persistence) ... ok
+test_upload_acl_rejects_principal_outside_target_dataset_before_persistence (test_nexus_ingestion_security.UploadMalwareFailClosedTests.test_upload_acl_rejects_principal_outside_target_dataset_before_persistence) ... ok
+test_upload_to_dataset_outside_tenant_scope_stops_before_scanner_or_persistence (test_nexus_ingestion_security.UploadMalwareFailClosedTests.test_upload_to_dataset_outside_tenant_scope_stops_before_scanner_or_persistence) ... ok
+test_child_environment_does_not_inherit_nexusai_settings (test_nexus_isolated_runner.IsolatedRunnerTests.test_child_environment_does_not_inherit_nexusai_settings) ... ok
+test_expansion_metrics_are_reported_separately_for_english_and_vietnamese (test_nexus_lexical_baseline.LexicalBaselineTests.test_expansion_metrics_are_reported_separately_for_english_and_vietnamese) ... ok
+test_expansion_v2_offline_diagnostic_keeps_bilingual_and_abstention_metrics (test_nexus_lexical_baseline.LexicalBaselineTests.test_expansion_v2_offline_diagnostic_keeps_bilingual_and_abstention_metrics) ... ok
+test_default_and_explicit_true_values_keep_scan_required (test_nexus_malware_config.MalwareConfigTests.test_default_and_explicit_true_values_keep_scan_required) ... ok
+test_false_or_invalid_setting_fails_before_server_creation (test_nexus_malware_config.MalwareConfigTests.test_false_or_invalid_setting_fails_before_server_creation) ... ok
+test_shared_threshold_parser_fails_closed_for_all_entrypoints (test_nexus_malware_config.MalwareConfigTests.test_shared_threshold_parser_fails_closed_for_all_entrypoints) ... ok
+test_similarity_threshold_accepts_unit_interval_boundaries (test_nexus_malware_config.MalwareConfigTests.test_similarity_threshold_accepts_unit_interval_boundaries) ... ok
+test_similarity_threshold_requires_finite_value_in_unit_interval (test_nexus_malware_config.MalwareConfigTests.test_similarity_threshold_requires_finite_value_in_unit_interval) ... ok
+test_explicit_source_is_unchanged_when_fixture_rows_are_staged (test_nexus_restore.ExplicitSourcePreservationTests.test_explicit_source_is_unchanged_when_fixture_rows_are_staged) ... ok
+test_populated_synthetic_source_restores_without_persistent_state (test_nexus_restore.PopulatedRestoreFixtureTests.test_populated_synthetic_source_restores_without_persistent_state) ... ok
+test_missing_source_path_fails_before_any_database_read (test_nexus_restore.RestoreCliSafetyTests.test_missing_source_path_fails_before_any_database_read) ... ok
+test_nonexistent_source_path_fails_before_database_read (test_nexus_restore.RestoreCliSafetyTests.test_nonexistent_source_path_fails_before_database_read) ... ok
+test_fingerprint_detects_value_change_with_unchanged_row_count (test_nexus_restore.RestoreFingerprintTests.test_fingerprint_detects_value_change_with_unchanged_row_count) ... ok
+test_fingerprint_is_stable_for_unchanged_database (test_nexus_restore.RestoreFingerprintTests.test_fingerprint_is_stable_for_unchanged_database) ... ok
+test_quoted_schema_identifiers_cannot_escape_restore_queries (test_nexus_restore.RestoreFingerprintTests.test_quoted_schema_identifiers_cannot_escape_restore_queries) ... ok
+test_includes_expansion_v2_grounded_and_abstention_cases (test_nexus_threshold_comparison.ThresholdComparisonHarnessTests.test_includes_expansion_v2_grounded_and_abstention_cases) ... ok
+test_http_and_https_urls_are_allowed (test_nexus_upstream_url.UpstreamUrlTests.test_http_and_https_urls_are_allowed) ... ok
+test_malformed_port_is_rejected_before_opener_creation (test_nexus_upstream_url.UpstreamUrlTests.test_malformed_port_is_rejected_before_opener_creation) ... ok
+test_missing_hostname_is_rejected_before_opener_creation (test_nexus_upstream_url.UpstreamUrlTests.test_missing_hostname_is_rejected_before_opener_creation) ... ok
+test_non_http_scheme_is_rejected_before_opener_creation (test_nexus_upstream_url.UpstreamUrlTests.test_non_http_scheme_is_rejected_before_opener_creation) ... /opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee86c00>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee85e00>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee84900>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee858c0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee86420>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee875a0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee86f80>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee84e40>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee860a0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee87bc0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee85c40>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee867a0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee87220>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee85700>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee873e0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee85fc0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee851c0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee84200>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee86880>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee85000>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee86ce0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee87ae0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee852a0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee86960>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee87060>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee86500>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee84580>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee85b60>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee87680>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee86a40>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee86180>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py:2263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10ee84f20>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_opener_uses_validating_redirect_handler (test_nexus_upstream_url.UpstreamUrlTests.test_opener_uses_validating_redirect_handler) ... ok
+test_redirect_to_another_origin_is_rejected (test_nexus_upstream_url.UpstreamUrlTests.test_redirect_to_another_origin_is_rejected) ... ok
+test_redirect_to_file_scheme_is_rejected (test_nexus_upstream_url.UpstreamUrlTests.test_redirect_to_file_scheme_is_rejected) ... ok
+test_redirect_without_hostname_is_rejected (test_nexus_upstream_url.UpstreamUrlTests.test_redirect_without_hostname_is_rejected) ... ok
+test_same_origin_redirect_is_allowed_without_network_io (test_nexus_upstream_url.UpstreamUrlTests.test_same_origin_redirect_is_allowed_without_network_io) ... ok
+test_url_userinfo_is_rejected_before_opener_creation (test_nexus_upstream_url.UpstreamUrlTests.test_url_userinfo_is_rejected_before_opener_creation) ... ok
+test_chat_client_clears_timeout_and_unlocks_after_http_response (test_nexus_web_ui.NexusWebUITests.test_chat_client_clears_timeout_and_unlocks_after_http_response) ... ok
+test_chat_client_uses_real_same_origin_route_without_browser_storage (test_nexus_web_ui.NexusWebUITests.test_chat_client_uses_real_same_origin_route_without_browser_storage) ... ok
+test_home_is_served_with_no_store_and_restrictive_same_origin_policy (test_nexus_web_ui.NexusWebUITests.test_home_is_served_with_no_store_and_restrictive_same_origin_policy) ... ok
+test_unknown_static_path_stays_not_found (test_nexus_web_ui.NexusWebUITests.test_unknown_static_path_stays_not_found) ... ok
+test_builds_transitive_edges_extras_markers_and_licenses (test_nexusai_resolved_sbom.ResolvedSbomTests.test_builds_transitive_edges_extras_markers_and_licenses) ... ok
+test_fails_closed_for_missing_resolved_dependency (test_nexusai_resolved_sbom.ResolvedSbomTests.test_fails_closed_for_missing_resolved_dependency) ... ok
+test_ignores_unselected_optional_dependency (test_nexusai_resolved_sbom.ResolvedSbomTests.test_ignores_unselected_optional_dependency) ... ok
+test_propagates_extras_independent_of_package_sort_order (test_nexusai_resolved_sbom.ResolvedSbomTests.test_propagates_extras_independent_of_package_sort_order) ... ok
+test_injection_and_unauthorized_source (test_policy_gate.PolicyTest.test_injection_and_unauthorized_source) ... ok
+test_invalid_result (test_policy_gate.PolicyTest.test_invalid_result) ... ok
+test_owner_reviewer_expiry_and_replay (test_policy_gate.PolicyTest.test_owner_reviewer_expiry_and_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 190 tests in 17.459s
+
+OK
+NexusAI gateway listening on http://127.0.0.1:6791
+NexusAI gateway listening on http://127.0.0.1:6791
+NexusAI gateway listening on http://127.0.0.1:6791
+NexusAI gateway listening on http://127.0.0.1:6791
+NexusAI gateway listening on http://127.0.0.1:6791
+NexusAI gateway listening on http://127.0.0.1:6791
