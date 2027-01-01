@@ -11,6 +11,7 @@ NexusAI is the portfolio AI application project extending RAGFlow. This standalo
 ## Required engineering behavior
 - Prioritize acceptance gaps in AI-01..AI-13 and applicable G01..G12 gates. Follow the contracts and tests in the shared spec; do not broaden claims beyond the recorded corpus, workload, provider, and environment.
 - For RAG changes, cover tenant/ACL denial, citations and abstention, injection, replay, provider faults, and frozen evaluation where relevant. Report model/provider and dataset hashes for measured results.
+- Ingestion names are derived from both the request fingerprint and authenticated tenant hash. Retries must query the persisted `document_name` from that tenant's idempotency record; do not rebuild a recovery lookup from request input alone. Keep dataset scope and ACL checks as the retrieval boundary.
 - For tools/connectors, distinguish mock-contract evidence from a real external sandbox. Do not claim live CRM compatibility without provider evidence.
 - Add or update tests when changing behavior; run narrow relevant checks and record exact commands/results in workspace evidence docs. Keep PARTIAL while traceability conditions remain open.
 - Commit locally only when the workspace task calls for it; never publish or deploy paid resources without explicit authorization.

@@ -1,0 +1,32 @@
+# NexusAI Engineering Handoff
+
+- Repository: https://github.com/imtarget05/NexusAI
+- Base SHA: `8d1acd1044618ddd54c97e72f21013f794beea80`
+- Branch: `copilot/tenant-isolated-document-names`
+- Commits:
+  - `a026d3ac017103dc4c0c0ed0dd41b834b45b6246` — RED regression test.
+  - `d9045317ffc92f926ee86e436892a140005dfe1f` — GREEN tenant-scoped upload naming fix.
+- Current files changed: `nexusai_gateway.py`, `tests/test_nexus_gateway.py`, `README.md`, `AGENTS.md`, `docs/CASE_STUDY.md`, `docs/INTERVIEW.md`, `docs/HANDOFF.md`.
+- Open PRs/issues at start: none for NexusAI. No PR was created or pushed.
+- Working tree: documentation is included in this handoff commit; verify the final status with `git status --short --branch`.
+
+## Commands and results
+
+| Command | Result |
+|---|---|
+| `python3 -m unittest discover -s tests -v` on base | PASS, 189 tests |
+| `python3 -m unittest discover -s tests -p 'test_nexus_gateway.py' -v` after adding regression, before source fix | Expected RED, 63 tests, 1 failure (both tenant IDs were `doc-1`) |
+| Same focused command after source fix | PASS, 63 tests |
+| `python3 -m unittest discover -s tests -v` after source fix | PASS, 190 tests |
+
+All tests use local/synthetic behavior. Live RAGFlow, model quality, latency, and cloud hosting were not tested.
+
+## Scope and next action
+
+The fix makes new upstream document names tenant-specific and retries query the persisted name from the tenant's existing idempotency record. Dataset authorization and ACL still govern retrieval. No dependency, model, or dataset changed; the repository README records RAGFlow v1.1.0 as Apache-2.0. There is no tracked root `LICENSE` in the checked-out base.
+
+Next: run the existing upload/restart regression against the pinned loopback RAGFlow environment, including process termination after upstream upload and before ledger completion. Use only synthetic fixtures, do not expose service ports, and do not claim production durability.
+
+## Portfolio note
+
+**Crash-safe tenant-scoped RAG ingestion:** add tenant identity to deterministic upstream document identity without breaking same-tenant idempotent replay. AI-assisted implementation and documentation; evidence is a 190-test local suite plus one explicit synthetic regression, not live deployment proof.
