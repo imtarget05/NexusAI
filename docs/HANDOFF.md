@@ -24,6 +24,29 @@
 
 All tests use local/synthetic behavior. Live RAGFlow, model quality, latency, and cloud hosting were not tested.
 
+### Product slice smoke
+
+At exact source HEAD `267d7370542548cd01cf28e68ec304e355be33e7`, the real
+`ThreadingHTTPServer` and static UI routes were exercised with synthetic
+retrieval/model responses:
+
+- `/` and both static UI assets returned 200.
+- tenant A with `dataset-a` returned 200 with a grounded citation and synthetic
+  answer.
+- tenant A requesting `dataset-b` returned 403
+  `dataset_scope_denied`.
+- `python3 -m unittest tests.test_nexus_api_ui_smoke -v` passed 1 test.
+- Raw source/test/dependency output is
+  [here](evidence/session2-nexus-api-ui-smoke-267d737.txt).
+
+The host dependency audit is not clean: `python3 -m pip check` reported
+conflicting globally installed OpenTelemetry, virtualenv/packaging, LangChain,
+LangSmith, and NumPy packages. NexusAI's repository manifest only declares
+`mcp==1.30.0`; the smoke itself uses standard-library HTTP and local mocks.
+These global conflicts are not evidence that the repository's declared MCP
+dependency is broken, and they should be resolved by a repo-local isolated
+environment before release.
+
 ### Session 2 revalidation
 
 On 2027-01-01, reran `python3 -m unittest discover -s tests -v` on the existing feature branch and HEAD `24fb1e51068fa5155230f927c83612b6fde026db`. Raw result: `Ran 190 tests in 90.322s` / `OK`. No source changes were needed for this revalidation.
