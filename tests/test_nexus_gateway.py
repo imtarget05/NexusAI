@@ -194,6 +194,55 @@ class DocumentIngestionTests(unittest.TestCase):
         self.assertEqual(upload.call_count, 2)
         self.assertEqual(parse.call_count, 2)
 
+    def test_same_content_uploads_in_a_shared_dataset_use_tenant_specific_upstream_names(self):
+        from nexusai_gateway import ingest_document
+
+        with TemporaryDirectory() as directory:
+            config = {
+                'ragflow_url': 'http://ragflow',
+                'ragflow_token': 'synthetic-ragflow-token',
+                'dataset_ids': ['shared-dataset'],
+                'tenant_tokens': {
+                    'tenant-a-token': ['shared-dataset'],
+                    'tenant-b-token': ['shared-dataset'],
+                },
+                'evaluation_db_path': f'{directory}/nexus.sqlite',
+            }
+            upstream_documents = {}
+
+            def find_document(dataset_id, _config, name=None, document_id=None):
+                return [
+                    {'id': stored_id, 'name': stored_name}
+                    for stored_id, stored_name in upstream_documents.items()
+                    if (not name or stored_name == name)
+                    and (not document_id or stored_id == document_id)
+                ]
+
+            def upload_document(_dataset_id, name, _content, _config):
+                document_id = f'doc-{len(upstream_documents) + 1}'
+                upstream_documents[document_id] = name
+                return document_id
+
+            with patch('nexusai_gateway._scan_document_with_clamd'), \
+                 patch('nexusai_gateway._ragflow_dataset_documents', side_effect=find_document), \
+                 patch('nexusai_gateway._ragflow_upload_document', side_effect=upload_document) as upload, \
+                 patch('nexusai_gateway._post_json', return_value={'code': 0}):
+                _, tenant_a = ingest_document(
+                    'shared-dataset', 'policy.txt', b'Synthetic policy.', 'same-key',
+                    config, 'tenant-a-token')
+                _, tenant_b = ingest_document(
+                    'shared-dataset', 'policy.txt', b'Synthetic policy.', 'same-key',
+                    config, 'tenant-b-token')
+                _, tenant_b_replay = ingest_document(
+                    'shared-dataset', 'policy.txt', b'Synthetic policy.', 'same-key',
+                    config, 'tenant-b-token')
+
+        self.assertNotEqual(tenant_a['document_id'], tenant_b['document_id'])
+        self.assertNotEqual(tenant_a['name'], tenant_b['name'])
+        self.assertTrue(tenant_b_replay['replayed'])
+        self.assertEqual(tenant_b_replay['document_id'], tenant_b['document_id'])
+        self.assertEqual(upload.call_count, 2)
+
     def test_ingestion_rejects_invalid_file_signatures_and_types(self):
         from nexusai_gateway import ingest_document
         with TemporaryDirectory() as directory:
