@@ -1096,10 +1096,11 @@ def execute_approval(approval_id: str, config: dict, dataset_ids: list[str], req
 _DOCUMENT_INGEST_LOCK = threading.Lock()
 
 
-def _document_upload_name(name: str, request_hash: str) -> str:
+def _document_upload_name(name: str, request_hash: str, tenant_hash: str) -> str:
     _validate_document_filename(name)
     path = Path(name)
-    return f'{path.stem}-{request_hash[:12]}{path.suffix.lower()}'
+    tenant_request_hash = hashlib.sha256(f'{tenant_hash}\0{request_hash}'.encode()).hexdigest()
+    return f'{path.stem}-{tenant_request_hash[:12]}{path.suffix.lower()}'
 
 
 def _validate_document_filename(name: str) -> None:
@@ -1221,8 +1222,8 @@ def ingest_document(dataset_id: str, name: str, content: bytes, idempotency_key:
         raise ValueError('a valid Idempotency-Key header is required')
     request_hash = hashlib.sha256(dataset_id.encode() + b'\0' + name.encode() + b'\0' + classification.encode() + b'\0' +
                                   json.dumps(acl_principals, sort_keys=True).encode() + b'\0' + raw_content).hexdigest()
-    upload_name = _document_upload_name(name, request_hash)
     tenant_hash = hashlib.sha256(tenant_token.encode()).hexdigest()
+    upload_name = _document_upload_name(name, request_hash, tenant_hash)
     job_id = hashlib.sha256((tenant_hash + idempotency_key).encode()).hexdigest()[:32]
     version_id = request_hash[:32]
     content_sha256 = hashlib.sha256(raw_content).hexdigest()
@@ -1282,11 +1283,11 @@ def ingest_document(dataset_id: str, name: str, content: bytes, idempotency_key:
         db.commit()
     try:
         if not document_id:
-            matches = _ragflow_dataset_documents(dataset_id, config, name=upload_name)
-            document = next((item for item in matches if item.get('name') == upload_name), None)
+            matches = _ragflow_dataset_documents(dataset_id, config, name=document_name)
+            document = next((item for item in matches if item.get('name') == document_name), None)
             document_id = document.get('id') if document else None
         if not document_id:
-            document_id = _ragflow_upload_document(dataset_id, upload_name, raw_content, config)
+            document_id = _ragflow_upload_document(dataset_id, document_name, raw_content, config)
         _set_document_ingestion_state(config, tenant_hash, idempotency_key, 'uploaded', document_id)
         parsed = _post_json(f"{config['ragflow_url'].rstrip('/')}/api/v1/datasets/{dataset_id}/chunks",
                             {'document_ids': [document_id]}, config['ragflow_token'])
