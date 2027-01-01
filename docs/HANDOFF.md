@@ -7,8 +7,11 @@
   - `a026d3ac017103dc4c0c0ed0dd41b834b45b6246` — RED regression test.
   - `d9045317ffc92f926ee86e436892a140005dfe1f` — GREEN tenant-scoped upload naming fix.
 - Current files changed: `nexusai_gateway.py`, `tests/test_nexus_gateway.py`, `README.md`, `AGENTS.md`, `docs/CASE_STUDY.md`, `docs/INTERVIEW.md`, `docs/HANDOFF.md`.
-- Open PRs/issues at start: none for NexusAI. No PR was created or pushed.
-- Working tree: documentation is included in this handoff commit; verify the final status with `git status --short --branch`.
+- Open PRs/issues at start: none for NexusAI.
+- Remote checkpoint: topic branch `copilot/tenant-isolated-document-names`
+  was pushed at `f1f88aa92597e3a1bf5b0eda2ccb81de6dcee0af` and verified by
+  `git ls-remote` at that exact SHA. No pull request was created or merged.
+- Working tree: documentation is included in this handoff commit.
 
 ## Commands and results
 
