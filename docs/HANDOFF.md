@@ -53,6 +53,24 @@ On 2027-01-01, reran `python3 -m unittest discover -s tests -v` on the existing 
 
 At exact checkout HEAD `369626ffb510a30db909bcdaa05c4a12d5c8c21c`, re-ran the same command from the repository root on Python 3.15.3: `Ran 190 tests in 17.086s` / `OK` (exit 0). Raw output, including the HEAD, is [here](evidence/session2-full-suite-04856691.txt). The code is the same as source HEAD `04856691bee0537667e5e99c0854cdd111e7ba28`; the intervening commit records QA evidence. This remains local/mock coverage, not live RAGFlow or model-quality evidence.
 
+### Current exact-HEAD synthetic smoke recovery
+
+At HEAD `d397a9079277acf00f90954390ebd31b52c0d7e5`, reran only
+`python3 -m unittest -v tests.test_nexus_api_ui_smoke`: 1 test passed in
+0.593s. The in-process HTTP server and static UI assets exercised synthetic
+allowed dataset-a retrieval/generation and denied tenant-A access to
+dataset-b. The sanitized local output is
+[here](evidence/session2-nexus-api-ui-smoke-d397a90.txt). The private raw
+output remains outside the repository at
+`/tmp/nexus-s2-api-ui-smoke-20270102.log`.
+
+This evidence does not establish live RAGFlow/model accuracy, hosted
+availability, latency, or production isolation. The repository's historical
+`docs/evidence/local-link-inventory-20261227.json` still records 123 missing
+relative evidence links; it is not evidence that current synthetic gates
+failed. Missing historical artifacts must be restored or explicitly retired
+before release rather than represented as present.
+
 ## Scope and next action
 
 The fix makes new upstream document names tenant-specific and retries query the persisted name from the tenant's existing idempotency record. Dataset authorization and ACL still govern retrieval. No dependency, model, or dataset changed; the repository README records RAGFlow v1.1.0 as Apache-2.0. There is no tracked root `LICENSE` in the checked-out base.

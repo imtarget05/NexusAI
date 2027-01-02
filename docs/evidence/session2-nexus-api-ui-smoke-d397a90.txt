@@ -1,0 +1,9 @@
+test_local_ui_allowed_chat_and_denied_cross_tenant_scope (tests.test_nexus_api_ui_smoke.NexusApiUiSmokeTests.test_local_ui_allowed_chat_and_denied_cross_tenant_scope) ... retrieval request started
+retrieval returned 1 chunks
+model completion returned
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.593s
+
+OK
